@@ -667,18 +667,21 @@
   $('#offer').innerHTML =
     '<div class="offer__main">' +
       '<p class="offer__badges"><span class="offer__badge">初回限定</span><span class="offer__badge offer__badge--line">' +
-        (offerOn ? '先着' + C.total + '社限定・残り' + C.remaining + '社' : '受付終了') + '</span></p>' +
+        (offerOn ? '先着' + C.total + '件限定・残り' + C.remaining + '件' : '受付終了') + '</span></p>' +
       '<h3 class="offer__name" id="offer-title">' + esc(PL.name) + '</h3>' +
       '<p class="offer__price"><b>' + esc(yen(PL.price)) + '</b><span>（' + esc(PL.tax) + '）</span></p>' +
       '<p class="offer__pages">最大 ' + PL.maxPages + ' ページ</p>' +
       '<p class="offer__lead">' + (offerOn ? esc(PL.lead) : 'このプランの募集は終了しました。現在の料金は、内容をうかがったうえでお見積もりにてご案内します。') + '</p>' +
       (offerOn
-        ? '<dl class="offer__meta"><div><dt>募集枠</dt><dd>先着' + C.total + '社（残り' + C.remaining + '社）</dd></div><div><dt>募集期間</dt><dd>' + esc(C.endsLabel) + '</dd></div></dl>' +
+        ? '<dl class="offer__meta"><div><dt>募集枠</dt><dd>先着' + C.total + '件（残り' + C.remaining + '件）</dd></div><div><dt>募集期間</dt><dd>' + esc(C.endsLabel) + '</dd></div></dl>' +
+          '<ul class="offer__assure"><li>お支払いは着手金50％・納品時50％の2回</li><li>追加の費用は、作業の前に必ずお見積もり</li><li>納品後はファイル一式と管理権限をお渡し。保守契約は不要です</li></ul>' +
           '<button type="button" class="btn btn--primary btn--lg offer__btn" data-consult-offer>このプランで相談する<span class="btn__arrow" aria-hidden="true">→</span></button>'
         : '<a class="btn btn--primary btn--lg offer__btn" href="#contact">お見積もりを相談する<span class="btn__arrow" aria-hidden="true">→</span></a>') +
     '</div>' +
     '<div class="offer__detail">' +
-      '<h4 class="offer__sub">制作内容</h4>' +
+      '<h4 class="offer__sub">プランの内容</h4>' +
+      '<dl class="offer__specs">' + (PL.specs || []).map(function (x) { return '<div><dt>' + esc(x.k) + '</dt><dd>' + esc(x.v) + '</dd></div>'; }).join('') + '</dl>' +
+      '<h4 class="offer__sub">含まれる作業</h4>' +
       '<ul class="offer__items">' + PL.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       (offerOn ? '<h4 class="offer__sub">お申し込みの条件</h4><ul class="offer__conditions">' + C.conditions.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
     '</div>';
@@ -734,7 +737,7 @@
   // （描画前にブラウザが移動すると、位置が上にずれるため）
   var initialHash = location.hash;
   function jumpToSection() {
-    if (!/^#(services|works|strengths|flow|pricing|skills|about|faq|contact)$/.test(initialHash) || location.hash !== initialHash) return;
+    if (!/^#(services|works|strengths|flow|pricing|after|skills|about|faq|contact)$/.test(initialHash) || location.hash !== initialHash) return;
     var target = document.querySelector(initialHash);
     if (target) target.scrollIntoView({ behavior: 'auto' });
   }
