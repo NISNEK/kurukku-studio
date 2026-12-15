@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ページが見つかりません｜くるっくstudio</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <style>
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #faf7f2; color: #1d2333; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; text-align: center; padding: 24px; }
-    img { width: 140px; height: 140px; border-radius: 40px; }
-    h1 { font-size: 24px; margin: 24px 0 8px; }
+    .mark { width: 64px; height: 64px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 28px 0 8px; }
     p { color: #646a78; line-height: 1.9; margin: 0 0 28px; }
     a { display: inline-block; padding: 16px 32px; border-radius: 999px; background: #c4471f; color: #fff; font-weight: 700; text-decoration: none; }
+    .bird { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 28px; font-size: 12px; color: #646a78; }
+    .bird img { width: 28px; height: 28px; border-radius: 8px; }
   </style>
 </head>
 <body>
   <main>
-    <img src="/assets/img/brand/kurukku-face.webp" alt="首をかしげる鳩のくるっく" width="140" height="140">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#22324f"/><path d="M27.6 14.4A10 10 0 1 0 28 25.2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="3.3" fill="#9fcbf2"/></svg>
     <h1>ページが見つかりませんでした</h1>
     <p>お探しのページは移動したか、削除された可能性があります。</p>
     <a href="/">くるっくstudio トップへ</a>
+    <p class="bird"><img src="/assets/img/brand/kurukku-face.webp" alt="">看板鳩のくるっくより</p>
   </main>
 </body>
 </html>
