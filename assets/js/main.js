@@ -132,7 +132,7 @@
         '<div class="work__media">' + media +
           '<span class="work__cat">' + esc(catLabel(w.category)) + '</span>' +
         '</div>' +
-        (w.industry ? '<p class="work__industry">想定業種：' + esc(w.industry) + '</p>' : '') +
+        '<p class="work__industry"><span class="work__kind">コンセプト作品</span>' + (w.industry ? '想定業種：' + esc(w.industry) : '') + '</p>' +
         '<div class="work__body">' +
           '<span class="work__no">' + w.no + '</span>' +
           '<h3 class="work__title">' + esc(w.title) + '<small>' + esc(w.titleJa) + '</small></h3>' +
@@ -261,6 +261,7 @@
         '</header>' + hero +
         '<div class="wd__cols">' +
           '<dl class="wd__meta">' +
+            '<div><dt>制作区分</dt><dd>' + esc(w.kind || '自主制作（コンセプト作品）') + '<small>実在のお店・企業からの受注案件ではありません</small></dd></div>' +
             (w.industry ? '<div><dt>想定業種</dt><dd>' + esc(w.industry) + '</dd></div>' : '') +
             '<div><dt>制作年</dt><dd>' + esc(w.year) + '</dd></div>' +
             (w.status ? '<div><dt>公開</dt><dd>' + esc(w.status) + '</dd></div>' : '') +
@@ -488,6 +489,7 @@
   mailAddr.textContent = D.SITE.email;
   mailAddr.href = 'mailto:' + D.SITE.email;
   $$('[data-mail-text]').forEach(function (el) { el.textContent = D.SITE.email; });
+  $$('[data-mail-link]').forEach(function (el) { el.textContent = D.SITE.email; el.href = 'mailto:' + D.SITE.email; });
 
   $('#copy-mail').addEventListener('click', function () {
     var st = $('#copy-status');
@@ -681,7 +683,7 @@
     '<div class="offer__detail">' +
       '<h4 class="offer__sub">プランの内容</h4>' +
       '<dl class="offer__specs">' + (PL.specs || []).map(function (x) { return '<div><dt>' + esc(x.k) + '</dt><dd>' + esc(x.v) + '</dd></div>'; }).join('') + '</dl>' +
-      '<h4 class="offer__sub">含まれる作業</h4>' +
+      '<h4 class="offer__sub">基本料金に含まれるもの</h4>' +
       '<ul class="offer__items">' + PL.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       (offerOn ? '<h4 class="offer__sub">お申し込みの条件</h4><ul class="offer__conditions">' + C.conditions.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
     '</div>';
@@ -737,7 +739,7 @@
   // （描画前にブラウザが移動すると、位置が上にずれるため）
   var initialHash = location.hash;
   function jumpToSection() {
-    if (!/^#(services|works|strengths|flow|pricing|after|skills|about|faq|contact)$/.test(initialHash) || location.hash !== initialHash) return;
+    if (!/^#(services|works|strengths|flow|pricing|after|terms|skills|about|faq|contact)$/.test(initialHash) || location.hash !== initialHash) return;
     var target = document.querySelector(initialHash);
     if (target) target.scrollIntoView({ behavior: 'auto' });
   }
