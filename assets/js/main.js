@@ -337,6 +337,12 @@
      Reveal on scroll & scroll spy
      ========================================================= */
   var revealEls = $$('.reveal');
+  // 並んだ要素（カード・手順など）は、上から順に少しずつ表示する（4つごとに遅れをリセット）
+  revealEls.forEach(function (el) {
+    var sibs = $$(':scope > .reveal', el.parentNode);
+    var i = sibs.indexOf(el);
+    if (sibs.length > 1 && i > 0) el.style.setProperty('--i', i % 4);
+  });
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -425,6 +431,19 @@
     var el = form.elements[n];
     el.addEventListener('blur', function () { touched[n] = true; validateField(n); });
     el.addEventListener('input', function () { if (touched[n]) validateField(n); });
+  });
+  // 書き出しの例文ボタン：押した文を「ご相談内容」の末尾に足して、続きを書けるようにする
+  $$('[data-quick]', form).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var add = b.getAttribute('data-quick');
+      if (msg.value.indexOf(add) !== -1) { msg.focus(); return; }
+      var cur = msg.value.replace(/\s+$/, '');
+      msg.value = (cur ? cur + '\n' : '') + add;
+      count.textContent = msg.value.length;
+      if (touched.message) validateField('message');
+      msg.focus();
+      msg.setSelectionRange(msg.value.length, msg.value.length);
+    });
   });
   msg.addEventListener('input', function () {
     count.textContent = msg.value.length;
@@ -541,6 +560,29 @@
   var prices = $$('[data-plan-price]').map(function (el) { return el.textContent.trim(); });
   if (prices.some(function (p) { return p !== prices[0]; })) console.warn('[くるっくstudio] ページ内の料金表示が一致していません：', prices);
 
+  // 料金の数字：表示されたときに一度だけ、短く数え上げる（受付終了時・動きを減らす設定では行わない）
+  var priceEl = $('.offer__price b');
+  if (priceEl && offerOn && !reduceMotion && 'IntersectionObserver' in window) {
+    var finalText = priceEl.textContent;
+    var target = parseInt(finalText.replace(/[^0-9]/g, ''), 10);
+    var priceIo = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      priceIo.disconnect();
+      var t0 = null, dur = 900;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur);
+        var v = Math.round(target * (1 - Math.pow(1 - k, 3)) / 100) * 100;
+        priceEl.textContent = k < 1 ? v.toLocaleString('ja-JP') + '円' : finalText;
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      // 描画が止まる環境（裏に回ったタブなど）でも、最後は必ず正しい金額に戻す
+      setTimeout(function () { priceEl.textContent = finalText; }, dur + 400);
+    }, { threshold: 0.6 });
+    priceIo.observe(priceEl);
+  }
+
   pricing.addEventListener('click', function (e) {
     var b = e.target.closest('[data-consult-offer]');
     if (!b) return;
@@ -564,6 +606,25 @@
     }
     new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; syncSticky(); }).observe($('.hero'));
     new IntersectionObserver(function (en) { contactVisible = en[0].isIntersecting; syncSticky(); }, { rootMargin: '0px 0px -20% 0px' }).observe($('#contact'));
+  }
+
+  /* =========================================================
+     ファーストビューの制作例：スクロールに合わせて、PCとスマホをわずかにずらす
+     （マウス操作の広い画面のみ。動きを減らす設定では行わない）
+     ========================================================= */
+  var parallaxEls = $$('[data-parallax]');
+  if (parallaxEls.length && finePointer && !reduceMotion) {
+    var wide = window.matchMedia('(min-width: 1080px)');
+    var pTick = false;
+    var parallax = function () {
+      pTick = false;
+      var y = wide.matches ? Math.min(window.scrollY, window.innerHeight) : 0;
+      parallaxEls.forEach(function (el) {
+        el.style.transform = y ? 'translate3d(0,' + (y * parseFloat(el.getAttribute('data-parallax'))).toFixed(1) + 'px,0)' : '';
+      });
+    };
+    window.addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
+    wide.addEventListener('change', parallax);
   }
 
   /* =========================================================
