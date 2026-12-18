@@ -630,6 +630,44 @@
   }
 
   /* =========================================================
+     作品が流れる帯：止める／動かすボタン（動きを減らす設定では最初から止まっているので出さない）
+     ========================================================= */
+  var marquee = $('.marquee');
+  var mqBtn = marquee ? $('.marquee__pause', marquee) : null;
+  if (mqBtn && !reduceMotion) {
+    mqBtn.hidden = false;
+    mqBtn.addEventListener('click', function () {
+      var paused = marquee.classList.toggle('is-paused');
+      mqBtn.setAttribute('aria-pressed', String(paused));
+      mqBtn.textContent = paused ? '動きを再開する' : '動きを止める';
+    });
+  }
+
+  /* =========================================================
+     制作実績：スマートフォン画面を、スクロールに合わせてわずかに上下させる
+     （マウス操作の広い画面のみ。動きを減らす設定では行わない）
+     ========================================================= */
+  var phones = $$('.work__phone');
+  if (phones.length && finePointer && !reduceMotion) {
+    var wideW = window.matchMedia('(min-width: 900px)');
+    var wTick = false;
+    var drift = function () {
+      wTick = false;
+      var vh = window.innerHeight;
+      phones.forEach(function (el) {
+        if (!wideW.matches) { el.style.translate = ''; return; }
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var k = ((r.top + r.height / 2) - vh / 2) / vh; // 画面中央で 0
+        el.style.translate = '0 ' + (k * -36).toFixed(1) + 'px';
+      });
+    };
+    window.addEventListener('scroll', function () { if (!wTick) { wTick = true; requestAnimationFrame(drift); } }, { passive: true });
+    wideW.addEventListener('change', drift);
+    drift();
+  }
+
+  /* =========================================================
      Start
      ========================================================= */
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
