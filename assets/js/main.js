@@ -553,6 +553,8 @@
   var remaining = remainEl ? parseInt(remainEl.textContent, 10) : 0;
   var endsAt = new Date(pricing.getAttribute('data-campaign-ends')).getTime();
   var offerOn = remaining > 0 && !(Date.now() > endsAt);
+  // ファーストビューなどの「残り○件」を、料金セクションの数字（正本）にそろえる
+  $$('[data-campaign-remaining-copy]').forEach(function (el) { el.textContent = String(remaining); });
   root.classList.toggle('is-offer-ended', !offerOn);
   $$('[data-offer]').forEach(function (el) { el.hidden = !offerOn; });
 
