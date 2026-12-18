@@ -889,3 +889,12 @@ dialog::backdrop { background: rgba(14, 15, 18, 0.6); backdrop-filter: blur(4px)
 @media (max-width: 599px) { .quick { gap: 6px; } .quick__btn { padding: 0 12px; font-size: 13px; letter-spacing: 0.01em; } }
 /* タブレット幅（ナビが全画面メニューになる幅）で、ヘッダーのボタンが左に寄らないように */
 @media (max-width: 1079px) { .header__tools { margin-left: auto; } }
+
+/* =========================================================
+   20. 募集状況「先着3件・残り○件」（2026-12-18）
+   煽らず、事実として読み取れる強さにとどめる（色はCTAのオレンジを増やさない）
+   ========================================================= */
+.hero__campaign-left { font-weight: 700; }
+.hero__campaign-left b { font: 700 14px/1 var(--ff-en); margin: 0 1px; }
+.offer__left { display: inline-block; margin-left: 10px; padding: 1px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--tint); color: var(--ink); font-weight: 700; font-size: 13px; line-height: 1.6; }
+.offer__left span { font: 700 15px/1 var(--ff-en); margin: 0 2px; }
