@@ -898,3 +898,22 @@ dialog::backdrop { background: rgba(14, 15, 18, 0.6); backdrop-filter: blur(4px)
 .hero__campaign-left b { font: 700 14px/1 var(--ff-en); margin: 0 1px; }
 .offer__left { display: inline-block; margin-left: 10px; padding: 1px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--tint); color: var(--ink); font-weight: 700; font-size: 13px; line-height: 1.6; }
 .offer__left span { font: 700 15px/1 var(--ff-en); margin: 0 2px; }
+
+/* =========================================================
+   21. 競合調査を反映した改善（2026-12-18）
+   ========================================================= */
+/* 業種カード：お客様がサイトを見る場面 */
+.industry__scene { margin-top: 12px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--sky-2); font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.industry__scene span { display: block; font-size: 12px; font-weight: 700; color: var(--blue); }
+[data-theme="dark"] .industry__scene { background: var(--bg-2); }
+
+/* 料金：このプランが合うかどうか */
+.fit { display: grid; gap: 20px; margin-top: 24px; }
+@media (min-width: 900px) { .fit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.fit__col { padding: clamp(24px, 3vw, 36px); border-radius: var(--r-lg); border: 1.5px solid var(--line-strong); }
+.fit__title { font-size: 17px; font-weight: 900; margin-bottom: 14px; }
+.fit__list { display: grid; gap: 10px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+.fit__list li { position: relative; padding-left: 26px; }
+.fit__list li::before { content: ""; position: absolute; left: 4px; top: 0.75em; width: 10px; height: 2px; background: var(--muted); }
+.fit__list--yes li::before { left: 2px; top: 0.35em; width: 8px; height: 13px; background: none; border-right: 2.5px solid var(--blue); border-bottom: 2.5px solid var(--blue); transform: rotate(45deg); }
+.fit__note { margin-top: 14px; font-size: 13px; color: var(--muted); }
