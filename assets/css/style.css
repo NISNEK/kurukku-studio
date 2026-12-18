@@ -917,3 +917,159 @@ dialog::backdrop { background: rgba(14, 15, 18, 0.6); backdrop-filter: blur(4px)
 .fit__list li::before { content: ""; position: absolute; left: 4px; top: 0.75em; width: 10px; height: 2px; background: var(--muted); }
 .fit__list--yes li::before { left: 2px; top: 0.35em; width: 8px; height: 13px; background: none; border-right: 2.5px solid var(--blue); border-bottom: 2.5px solid var(--blue); transform: rotate(45deg); }
 .fit__note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+/* =========================================================
+   22. デザイン再構築（2026-12-18）
+   方針：ブランドの「くるっと」を円のモチーフにして、見出し・スタンプ・アイコンで繰り返す。
+   作品は大きな画面で見せ、文章は短く。動きは「表示されるとき」と「触れたとき」だけ。
+   ========================================================= */
+
+/* ---- 見出し全体を大きく、締まった字間に ---- */
+.sec-head__title { font-size: clamp(32px, 4.8vw, 64px); line-height: 1.22; letter-spacing: -0.01em; }
+.sec-head__lead { font-size: 15.5px; line-height: 1.9; }
+
+/* ---- ファーストビュー ---- */
+@media (min-width: 1080px) {
+  .hero__title { font-size: clamp(56px, 5.8vw, 92px); line-height: 1.16; letter-spacing: -0.02em; }
+}
+.hero__em { position: relative; isolation: isolate; color: var(--blue); }
+.hero__title .hero__em::after { display: none; }
+.hero__mark { position: absolute; z-index: -1; overflow: visible; pointer-events: none; fill: none; stroke: var(--sky-mid); stroke-linecap: round; stroke-linejoin: round; }
+.hero__mark--circle { left: -8%; top: -10%; width: 116%; height: 122%; stroke-width: 3.2; }
+.hero__mark--line { left: 2%; bottom: -0.02em; width: 96%; height: 0.24em; stroke-width: 5; }
+.hero__mark path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .hero__mark path { stroke-dashoffset: 1; }
+.is-ready .hero__mark path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--ease) 0.5s; }
+.is-ready .hero__mark--line path { transition-delay: 0.9s; }
+
+/* 看板鳩のスタンプ（円のモチーフ） */
+.hero__stamp { position: absolute; z-index: 3; right: -1%; top: -9%; display: grid; place-items: center; width: clamp(104px, 10.5vw, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--navy); box-shadow: 0 14px 32px rgba(29, 35, 51, 0.22); }
+[data-theme="dark"] .hero__stamp { background: #0e1420; outline: 1px solid rgba(255, 255, 255, 0.14); }
+.hero__stamp-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: stampSpin 36s linear infinite; }
+.hero__stamp-ring text { font: 700 14.5px/1 var(--ff-body); fill: #fff; letter-spacing: 0.04em; }
+.hero__stamp-face { width: 50%; height: auto; border-radius: 50%; }
+@keyframes stampSpin { to { transform: rotate(360deg); } }
+@media (max-width: 599px) { .hero__stamp { width: 88px; right: 0; top: -14%; } .hero__stamp-ring text { font-size: 15.5px; } }
+
+/* 8作品が流れる帯（触れている間・フォーカス中・停止ボタンで止まる） */
+.marquee { margin-top: clamp(56px, 7vw, 96px); }
+.marquee__viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.marquee__track { display: flex; gap: clamp(14px, 1.6vw, 24px); width: max-content; padding: 8px clamp(14px, 1.6vw, 24px) 12px 0; animation: marqueeMove 70s linear infinite; }
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track, .marquee.is-paused .marquee__track { animation-play-state: paused; }
+@keyframes marqueeMove { to { transform: translateX(-50%); } }
+.marquee__item a { display: block; width: clamp(230px, 23vw, 340px); text-decoration: none; color: inherit; }
+.marquee__shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); box-shadow: var(--shadow-sm); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.marquee__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.marquee__item a:hover .marquee__shot, .marquee__item a:focus-visible .marquee__shot { transform: translateY(-6px); box-shadow: var(--shadow); }
+.marquee__cap { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+.marquee__cap b { font: 600 14px/1.3 var(--ff-en); color: var(--ink); }
+.marquee__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+.marquee__foot .text-link { font-size: 14px; }
+.marquee__pause { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); font: 700 12.5px/1 var(--ff-body); cursor: pointer; }
+.marquee__pause:hover { border-color: var(--ink); color: var(--ink); }
+.js .marquee { opacity: 0; transform: translateY(18px); }
+.is-ready .marquee { opacity: 1; transform: none; transition: opacity 1.1s var(--ease) 0.36s, transform 1.1s var(--ease) 0.36s; }
+
+/* ---- 共通：アイコンの丸（円のモチーフ） ---- */
+.icon-badge { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--sky); color: var(--blue); flex: none; transition: transform 0.5s var(--ease); }
+
+/* ---- 特長：カード ---- */
+.strength { position: relative; padding: clamp(28px, 3vw, 40px); border-top: 0; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sm); transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.strength:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.strength:hover .icon-badge { transform: rotate(-12deg) scale(1.05); }
+.strength__no { position: absolute; right: clamp(24px, 3vw, 36px); top: clamp(28px, 3vw, 40px); font: 600 15px/1 var(--ff-en); color: var(--muted); }
+.strength__title { margin: 22px 0 10px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; }
+
+/* ---- 対応業種：アイコン＋見られる場面 ---- */
+.industry { border-top: 0; padding: 26px 22px 22px; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+.industry:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.industry .icon-badge { width: 48px; height: 48px; margin-bottom: 14px; }
+.industry:hover .icon-badge { transform: rotate(-12deg); }
+.industry--more .icon-badge { background: transparent; border: 1.5px dashed var(--line-strong); }
+.industry__scene { margin-top: 10px; padding: 0; background: none; font-size: 14px; color: var(--ink-2); }
+.industry__scene span { margin-bottom: 2px; font-size: 11.5px; letter-spacing: 0.04em; }
+[data-theme="dark"] .industry__scene { background: none; }
+.industry__pages { font-size: 12px; }
+
+/* ---- 制作実績：1作品ずつ大きく、左右交互に ---- */
+.works__grid { counter-reset: wk; gap: clamp(48px, 7vw, 112px); }
+.work { counter-increment: wk; }
+.work--featured { grid-column: auto; }
+.work__link { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+.work__link:hover { transform: none; box-shadow: none; }
+.work__media { aspect-ratio: auto; overflow: visible; padding: clamp(16px, 3vw, 40px) clamp(16px, 3vw, 40px) clamp(28px, 4vw, 52px); border-radius: clamp(18px, 2vw, 28px); background: var(--surface); transition: transform 0.6s var(--ease); }
+.work:nth-child(3n+2) .work__media { background: var(--sky-2); }
+.work:nth-child(3n) .work__media { background: var(--tint-2); }
+[data-theme="dark"] .work .work__media { background: var(--surface); }
+.work__media > img { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 2px 6px rgba(29, 35, 51, 0.06), 0 22px 48px rgba(29, 35, 51, 0.14); transition: transform 1.4s var(--ease), box-shadow 0.6s var(--ease); }
+.work__link:hover .work__media { transform: translateY(-6px); }
+.work__link:hover .work__media > img { transform: none; box-shadow: 0 4px 10px rgba(29, 35, 51, 0.08), 0 30px 64px rgba(29, 35, 51, 0.18); }
+.work__cat { left: clamp(24px, 3.4vw, 48px); top: clamp(24px, 3.4vw, 48px); z-index: 2; }
+.work__phone { right: 2%; bottom: -6%; width: 19%; padding: 4px; border-radius: 16px; z-index: 2; }
+.work__phone img { border-radius: 12px; }
+.work__link:hover .work__phone { transform: translateY(-8%); }
+.work__industry { margin: 22px 0 0; display: block; }
+.work__industry::before { content: counter(wk, decimal-leading-zero); display: block; margin-bottom: 14px; font: 600 clamp(30px, 3vw, 44px)/1 var(--ff-en); color: var(--sky-mid); letter-spacing: -0.02em; }
+.work__body { padding: 12px 0 0; }
+.work__title { font-size: clamp(24px, 2.6vw, 38px); line-height: 1.25; }
+.work__title small { margin-top: 8px; font-size: 14px; }
+.work__summary { -webkit-line-clamp: unset; display: block; font-size: 15px; max-width: 34em; }
+.work__more { margin-top: 22px; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--line-strong); color: var(--ink); width: fit-content; transition: border-color 0.3s, background 0.3s; }
+.work__link:hover .work__more { border-color: var(--ink); background: var(--surface); }
+/* 表示されるとき：画面がわずかに寄ってくる */
+.js .work.reveal .work__media > img { transform: scale(0.96); }
+.js .work.reveal.is-in .work__media > img { transform: none; }
+@media (min-width: 900px) {
+  .works__grid { grid-template-columns: minmax(0, 1fr); }
+  .work__link { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "media industry" "media body"; column-gap: clamp(36px, 5vw, 88px); align-items: start; }
+  .work:nth-child(even) .work__link { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); grid-template-areas: "industry media" "body media"; }
+  .work__media { grid-area: media; }
+  .work__industry { grid-area: industry; align-self: end; margin-top: 0; }
+  .work__body { grid-area: body; padding-top: 14px; }
+}
+
+/* ---- 料金 ---- */
+.offer__price b { font-size: clamp(56px, 7vw, 96px); letter-spacing: -0.02em; }
+.offer__open { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); }
+.offer__open::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2f8f5b; box-shadow: 0 0 0 4px rgba(47, 143, 91, 0.16); }
+/* 最大5ページを、ページの形で見せる */
+.offer__examples { grid-template-columns: minmax(0, 1fr) !important; }
+.offer__example { padding: 16px; }
+.offer__pagelist { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 12px; line-height: 1.45; counter-reset: pg; }
+.offer__pagelist li { counter-increment: pg; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); }
+.offer__pagelist li::before { content: counter(pg); display: grid; place-items: end start; padding: 4px 6px; aspect-ratio: 3 / 4; border-radius: 6px; border: 1.5px solid var(--line-strong); font: 600 11px/1 var(--ff-en); color: var(--muted);
+  background:
+    linear-gradient(var(--sky), var(--sky)) 6px 6px / calc(100% - 12px) 30% no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) 6px 48% / 70% 3px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) 6px 58% / 52% 3px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) 6px 68% / 62% 3px no-repeat,
+    var(--bg); }
+.offer__example:hover .offer__pagelist li::before { border-color: var(--sky-mid); }
+.offer__pagelist li:first-child::before { border-color: var(--blue); }
+
+/* ---- 制作の流れ：広い画面では横一列のタイムライン ---- */
+@media (min-width: 1100px) {
+  .flow-list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .flow-step { padding: 26px 18px 24px; }
+  .flow-step::after { content: ""; position: absolute; top: 50px; left: 74px; right: -12px; height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px); }
+  .flow-step:last-child::after { display: none; }
+  .flow-step__title { font-size: 16.5px; }
+  .flow-step p { font-size: 13px; line-height: 1.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__stamp-ring, .marquee__track { animation: none !important; }
+  .marquee__viewport { overflow-x: auto; }
+  .js .hero__mark path { stroke-dashoffset: 0; }
+  .js .marquee, .js .work.reveal .work__media > img { opacity: 1; transform: none; }
+  .marquee__pause { display: none; }
+}
+
+/* スマートフォン（420px 以下）：ヘッダーのメニューボタンが画面の外にはみ出していたのを修正（ロゴ＋ボタンの合計が画面幅を超えていた） */
+@media (max-width: 420px) {
+  .header__inner { gap: 8px; padding-inline: 12px; }
+  .logo { gap: 8px; }
+  .logo__text { font-size: 16px; }
+  .header__tools { gap: 4px; }
+  .hero__title { font-size: 6.8vw; }
+}
