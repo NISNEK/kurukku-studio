@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223-8">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1">
 
   <script type="application/ld+json">
   {
@@ -115,9 +115,9 @@
         </h1>
       </div>
 
-      <!-- 流れる制作サンプル：自動で横に流れ、ドラッグ・スワイプ・矢印ボタンでも動かせる（main.js）。
+      <!-- 流れる制作サンプル：自動で横に流れ、作品を押すと詳細が開く。ドラッグ・スワイプでも動く（main.js）。
            JavaScript が使えない・動きを減らす設定のときは、普通の横スクロールになる -->
-      <div class="reel" id="reel" role="group" aria-label="制作サンプル8作品">
+      <div class="reel" id="works" role="group" aria-label="制作サンプル8作品">
         <div class="reel__view">
           <ul class="reel__track">
             <li class="reel__item reel__item--full" data-work="harunoki">
@@ -190,8 +190,10 @@
       </div>
     </section>
 
-    <!-- ============ 2. 制作サンプル ============ -->
-    <section class="section works" id="works" data-section aria-labelledby="works-title">
+    <!-- ============ 2. 制作サンプルの一覧（JavaScript が使えないときだけ表示） ============
+         ふだんは最初の画面の流れる作品から詳細を開くため、この一覧は出さない。
+         作品名・想定業種・概要はここが正本で、詳細の画面（main.js）もここを読む。消さないこと -->
+    <section class="section works" id="works-list" aria-labelledby="works-title">
       <div class="container">
         <header class="sec-head sec-head--row reveal">
           <div>
@@ -876,7 +878,7 @@
 
   <noscript><p class="noscript">作品の詳細表示・お問い合わせフォームを使うには JavaScript を有効にしてください。料金・制作サンプルの一覧・連絡先は、このままご覧いただけます。</p></noscript>
 
-  <script src="assets/js/data.js?v=20261223-8" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="assets/js/main.js?v=20261223-8" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/data.js?v=20261224-1" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/main.js?v=20261224-1" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
