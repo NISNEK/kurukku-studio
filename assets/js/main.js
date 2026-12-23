@@ -618,7 +618,7 @@
     $$('.hero-works__thumb', hw).forEach(function (t) { t.setAttribute('aria-pressed', String(t === b)); });
     $('.hero-works__main', hw).href = '#works/' + id;
     var pc = $('.hero-works__pc', hw), sp = $('.hero-works__sp img', hw);
-    pc.src = WORK_IMG + id + '-cover-1200.webp'; pc.alt = name + 'のPC画面';
+    pc.src = WORK_IMG + id + '-cover-1600.webp'; pc.alt = name + 'のPC画面';
     sp.src = WORK_IMG + id + '-sp-240.webp'; sp.alt = name + 'のスマートフォン画面';
     $('.hero-works__name', hw).textContent = name;
     $('.hero-works__kind', hw).textContent = b.getAttribute('data-kind');
