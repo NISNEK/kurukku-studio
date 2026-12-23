@@ -14,12 +14,12 @@
   <meta property="og:description" content="Instagramも電話も、今のままで。お店の「よく聞かれること」と「注文で聞くこと」を、1ページから整えます。ご相談・お見積もりは無料です。">
   <link rel="canonical" href="https://studio.makurix.app/">
   <meta property="og:url" content="https://studio.makurix.app/">
-  <meta property="og:image" content="https://studio.makurix.app/assets/img/ogp.png?v=20261223">
+  <meta property="og:image" content="https://studio.makurix.app/assets/img/ogp.png?v=20261223-3">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="くるっくstudio｜お店の案内ページと、注文・予約の受付づくり">
   <meta name="twitter:description" content="Instagramも電話も、今のままで。お店の「よく聞かれること」と「注文で聞くこと」を、1ページから整えます。ご相談・お見積もりは無料です。">
-  <meta name="twitter:image" content="https://studio.makurix.app/assets/img/ogp.png?v=20261223">
+  <meta name="twitter:image" content="https://studio.makurix.app/assets/img/ogp.png?v=20261223-3">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-3">
 
   <script type="application/ld+json">
   {
@@ -49,7 +49,7 @@
     "alternateName": "kurukku studio",
     "url": "https://studio.makurix.app/",
     "logo": "https://studio.makurix.app/assets/img/apple-touch-icon.png",
-    "image": "https://studio.makurix.app/assets/img/ogp.png?v=20261223",
+    "image": "https://studio.makurix.app/assets/img/ogp.png?v=20261223-3",
     "description": "お店の案内ページと、注文・予約の受付を整えるWeb制作スタジオ。会社や個人事業主のホームページ制作にも対応",
     "email": "nisnek0508@gmail.com",
     "sameAs": ["https://www.threads.com/@kurukku_studio"],
@@ -78,10 +78,10 @@
 
       <nav class="nav" id="global-nav" aria-label="メインメニュー">
         <ul class="nav__list">
+          <li><a class="nav__link" href="#works">制作サンプル</a></li>
           <li><a class="nav__link" href="#services">整えられること</a></li>
           <li><a class="nav__link" href="#pricing">料金</a></li>
           <li><a class="nav__link" href="#industries">業種別の例</a></li>
-          <li><a class="nav__link" href="#works">制作サンプル</a></li>
           <li><a class="nav__link" href="#flow">進め方</a></li>
           <li><a class="nav__link" href="#faq">よくある質問</a></li>
           <li class="nav__cta-item"><a class="btn btn--primary btn--block" href="#contact">無料で相談する<span class="btn__arrow" aria-hidden="true">→</span></a></li>
@@ -107,7 +107,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner container">
         <div class="hero__head">
-          <a class="hero__campaign" href="#pricing" data-offer><span class="hero__campaign-badge">先着3件限定<span class="hero__campaign-left">・残り<b data-campaign-remaining-copy>2</b>件</span></span><span><span class="pc-only">初回限定・実績制作プラン　</span><b data-plan-price>49,800円</b>（税込）で最大5ページ</span><span aria-hidden="true">→</span></a>
           <p class="hero__eyebrow">注文や予約を、電話・DM・LINEで受けている小さなお店へ</p>
           <h1 class="hero__title" id="hero-title">
             <span class="hero__line">「よく聞かれること」と</span>
@@ -115,6 +114,28 @@
             <span class="hero__line"><em class="hero__em">1ページから<svg class="hero__mark hero__mark--line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 16C70 6 180 4 296 12"/></svg></em>整えます。</span>
           </h1>
         </div>
+        <!-- これまでの制作サンプル：下の画像を選ぶと、上の大きな画面が切り替わる（切り替えは main.js） -->
+        <div class="hero-works" id="hero-works">
+          <a class="hero-works__main" href="#works/harunoki">
+            <span class="hero-works__screen">
+              <img class="hero-works__pc" src="assets/img/works/harunoki-cover-1200.webp" width="1200" height="750" alt="ハルノキのPC画面" fetchpriority="high" decoding="async">
+              <span class="hero-works__sp"><img src="assets/img/works/harunoki-sp-240.webp" width="240" height="519" alt="ハルノキのスマートフォン画面" decoding="async"></span>
+            </span>
+            <span class="hero-works__cap"><b class="hero-works__name">ハルノキ</b><span class="hero-works__kind">カフェ</span><span class="hero-works__go">詳しく見る<span aria-hidden="true"> →</span></span></span>
+          </a>
+          <ul class="hero-works__list" aria-label="制作サンプル8点（選ぶと上に大きく表示します）">
+            <li><button type="button" class="hero-works__thumb" data-id="harunoki" data-name="ハルノキ" data-kind="カフェ" aria-pressed="true" aria-label="ハルノキ（カフェ）を大きく見る"><img src="assets/img/works/harunoki-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+            <li><button type="button" class="hero-works__thumb" data-id="lueur" data-name="Maison Lueur" data-kind="美容室" aria-pressed="false" aria-label="Maison Lueur（美容室）を大きく見る"><img src="assets/img/works/lueur-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+            <li><button type="button" class="hero-works__thumb" data-id="royal" data-name="THE ROYAL" data-kind="ホテル" aria-pressed="false" aria-label="THE ROYAL（ホテル）を大きく見る"><img src="assets/img/works/royal-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+            <li><button type="button" class="hero-works__thumb" data-id="kasane" data-name="KASANE" data-kind="アパレル" aria-pressed="false" aria-label="KASANE（アパレル）を大きく見る"><img src="assets/img/works/kasane-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+            <li><button type="button" class="hero-works__thumb" data-id="lumina" data-name="LUMINA CINEMAS" data-kind="映画館" aria-pressed="false" aria-label="LUMINA CINEMAS（映画館）を大きく見る"><img src="assets/img/works/lumina-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+            <li><button type="button" class="hero-works__thumb" data-id="park" data-name="大高緑地" data-kind="公園" aria-pressed="false" aria-label="大高緑地（公園）を大きく見る"><img src="assets/img/works/park-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+            <li><button type="button" class="hero-works__thumb" data-id="tekoba" data-name="TEKOBA DIY" data-kind="Webサービス" aria-pressed="false" aria-label="TEKOBA DIY（Webサービス）を大きく見る"><img src="assets/img/works/tekoba-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+            <li><button type="button" class="hero-works__thumb" data-id="tasklane" data-name="Tasklane" data-kind="業務ツール" aria-pressed="false" aria-label="Tasklane（業務ツール）を大きく見る"><img src="assets/img/works/tasklane-cover-640.webp" width="640" height="400" alt="" decoding="async"></button></li>
+          </ul>
+          <p class="hero-works__note">すべて自主制作のサンプルです。</p>
+        </div>
+
         <div class="hero__body">
             <p class="hero__lead">
               <strong>Instagramも電話も、今のままで大丈夫です。</strong>商品の値段・注文方法・受け取り日を見やすくまとめ、注文で聞くことは、お客様が選んで送れる形にします。
@@ -128,31 +149,8 @@
             </div>
         </div>
 
-        <!-- 受付が整う図：電話のメモが、項目のそろった受付票に変わる（内容は架空の注文） -->
-        <figure class="before-after">
-          <div class="memo">
-            <p class="memo__label">電話で聞いたメモ</p>
-            <p>9日 ケーキ<br>5号？ いちご</p>
-            <p>犬の絵 → LINEで来る</p>
-            <p>はるちゃん 5さい</p>
-            <p class="memo__miss">時間 きき忘れ<br>アレルギー？</p>
-          </div>
-          <span class="before-after__arrow" aria-hidden="true">→</span>
-          <div class="order-slip">
-            <p class="order-slip__label">お客様が選んで送った内容</p>
-            <dl>
-              <div><dt>受け取り</dt><dd>1月9日（土）<wbr>15時</dd></div>
-              <div><dt>ケーキ</dt><dd>5号・いちご</dd></div>
-              <div><dt>絵の見本</dt><dd><svg viewBox="0 0 200 200" width="58" height="58" role="img" aria-label="犬の絵"><rect width="200" height="200" rx="18" fill="#fdf6e8"/><path d="M52 70Q30 60 36 112Q50 122 62 100M148 70Q170 60 164 112Q150 122 138 100" fill="#8a5a3a"/><ellipse cx="100" cy="100" rx="52" ry="50" fill="#d9a56c"/><circle cx="80" cy="92" r="6" fill="#33241a"/><circle cx="120" cy="92" r="6" fill="#33241a"/><ellipse cx="100" cy="112" rx="10" ry="7" fill="#33241a"/><path d="M100 119q-10 14-20 4M100 119q10 14 20 4" fill="none" stroke="#33241a" stroke-width="4"/><path d="M62 146q38 20 76 0" fill="none" stroke="#2e63a0" stroke-width="10"/></svg></dd></div>
-              <div><dt>文字</dt><dd>はるちゃん 5さい</dd></div>
-              <div><dt>アレルギー</dt><dd>くるみ</dd></div>
-            </dl>
-          </div>
-          <figcaption>オーダーケーキの例です。電話の注文も、同じ項目で書きとめられます。</figcaption>
-        </figure>
-
         <ul class="hero__facts" aria-label="くるっくstudioの特長">
-          <li data-offer><b>49,800円<small>（税込）</small></b><span>初回限定・最大5ページ</span></li>
+          <li><b>お見積もり無料</b><span>ご相談だけでも大丈夫</span></li>
           <li><b>2〜4週間</b><span>制作期間の目安</span></li>
           <li><b>本人が直接対応</b><span>ご相談から公開まで</span></li>
           <li><b>スマホ対応込み</b><span>すべての制作に標準</span></li>
@@ -160,7 +158,132 @@
       </div>
     </section>
 
-    <!-- ============ 2. 困りごと ============
+    <!-- ============ 2. 制作サンプル ============ -->
+    <section class="section works" id="works" data-section aria-labelledby="works-title">
+      <div class="container">
+        <header class="sec-head sec-head--row reveal">
+          <div>
+            <h2 class="sec-head__title" id="works-title">実際に触れる、<br>制作サンプル</h2>
+          </div>
+          <p class="sec-head__lead">どのサンプルにも、実際に操作できるデモがあります。選ぶと、想定した困りごとや工夫、PC・スマートフォンの画面をご覧いただけます。</p>
+        </header>
+
+        <p class="works__notice reveal"><b>掲載作品について</b>掲載している作品は、業種やお店を想定して制作した<strong>自主制作のサンプル（コンセプト作品）</strong>です。実在のお店・企業からご依頼いただいた制作物ではありません。</p>
+
+        <ul class="works__grid" id="works-grid">
+          <li class="work reveal" data-id="harunoki">
+            <a class="work__link" href="#works/harunoki" aria-label="ハルノキ（カフェの公式サイト）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/harunoki-cover-800.webp" srcset="assets/img/works/harunoki-cover-800.webp 800w, assets/img/works/harunoki-cover-1600.webp 1600w" sizes="(min-width: 1100px) 60vw, (min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="ハルノキのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/harunoki-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">カフェ・飲食店</span></p>
+              <div class="work__body">
+                <p class="work__can">営業時間とメニューを、スマホですぐ確かめる</p>
+                <h3 class="work__title">ハルノキ<small>コーヒー店の公式サイト</small></h3>
+                <p class="work__summary">来店前に知りたいメニュー・営業時間・混み具合を、スマートフォンでもすぐ確かめられるコーヒー店のサイト。席の予約と、コーヒー豆のネット販売もひとつにまとめました。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">写真つきメニュー</li><li class="tag">今日の営業時間</li><li class="tag">席の予約</li><li class="tag">豆のネット販売</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work reveal" data-id="lueur">
+            <a class="work__link" href="#works/lueur" aria-label="Maison Lueur（美容室の予約サイト）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/lueur-cover-800.webp" srcset="assets/img/works/lueur-cover-800.webp 800w, assets/img/works/lueur-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="Maison Lueurのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/lueur-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">美容室・サロン</span></p>
+              <div class="work__body">
+                <p class="work__can">空きを見て予約し、お店は一覧で確認する</p>
+                <h3 class="work__title">Maison Lueur<small>美容室の公式サイト・予約管理</small></h3>
+                <p class="work__summary">電話だけでなくWebでも予約を受けたい美容室を想定。お客様は空き状況を見ながら予約でき、お店は予約とお客様の情報をひとつの管理画面で確認できます。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">空き状況カレンダー</li><li class="tag">Web予約</li><li class="tag">予約の変更・キャンセル</li><li class="tag">スタッフ用の管理画面</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work reveal" data-id="park">
+            <a class="work__link" href="#works/park" aria-label="大高緑地（公園の公式サイト）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/park-cover-800.webp" srcset="assets/img/works/park-cover-800.webp 800w, assets/img/works/park-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="大高緑地のトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/park-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">公園・公共施設</span></p>
+              <div class="work__body">
+                <p class="work__can">お知らせを、管理画面から自分で直す</p>
+                <h3 class="work__title">大高緑地<small>公園の公式サイト（管理画面つき）</small></h3>
+                <p class="work__summary">施設やイベント、お知らせを、専門知識がなくても管理画面から更新できる公式サイト。情報を自分たちで更新したい施設を想定しました。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">施設案内</li><li class="tag">イベント・お知らせ</li><li class="tag">園内マップ</li><li class="tag">管理画面で更新</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work reveal" data-id="tasklane">
+            <a class="work__link" href="#works/tasklane" aria-label="Tasklane（社内向けの作業管理ツール）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/tasklane-cover-800.webp" srcset="assets/img/works/tasklane-cover-800.webp 800w, assets/img/works/tasklane-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="Tasklaneのダッシュボード画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/tasklane-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">会社・チームの社内業務</span></p>
+              <div class="work__body">
+                <p class="work__can">作業の担当と期限を、1つの画面で見る</p>
+                <h3 class="work__title">Tasklane<small>社内向けの作業管理ツール</small></h3>
+                <p class="work__summary">チームの作業の担当・期限・進み具合をひとつの画面で確認できる業務用ツール。遅れや抜け漏れに早く気づけるようにしました。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">進み具合の一覧</li><li class="tag">カレンダー</li><li class="tag">担当・期限の管理</li><li class="tag">集計レポート</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <h3 class="works__sub reveal">ほかの制作サンプル</h3>
+          <ul class="works__grid works__grid--more">
+          <li class="work reveal" data-id="royal">
+            <a class="work__link" href="#works/royal" aria-label="THE ROYAL（ホテルの公式サイト）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/royal-cover-800.webp" srcset="assets/img/works/royal-cover-800.webp 800w, assets/img/works/royal-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="THE ROYALのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/royal-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">ホテル・宿泊施設</span></p>
+              <div class="work__body">
+                <h3 class="work__title">THE ROYAL<small>ホテルの公式サイト</small></h3>
+                <p class="work__summary">上質な雰囲気を写真と余白で伝えながら、空室検索から予約・確認・キャンセルまで迷わず進めるホテルのサイトです。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">空室検索</li><li class="tag">客室・プラン紹介</li><li class="tag">宿泊予約</li><li class="tag">よくある質問</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work reveal" data-id="kasane">
+            <a class="work__link" href="#works/kasane" aria-label="KASANE（アパレルブランドのネットショップ）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/kasane-cover-800.webp" srcset="assets/img/works/kasane-cover-800.webp 800w, assets/img/works/kasane-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="KASANEのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/kasane-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">アパレル・ネット販売</span></p>
+              <div class="work__body">
+                <h3 class="work__title">KASANE<small>アパレルブランドのネットショップ</small></h3>
+                <p class="work__summary">ブランドの静かな世界観を写真で伝えつつ、商品探しから購入手続きまでは迷わず進めるネットショップです。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">商品の絞り込み</li><li class="tag">色・サイズ選択</li><li class="tag">カート</li><li class="tag">ルックブック</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work reveal" data-id="lumina">
+            <a class="work__link" href="#works/lumina" aria-label="LUMINA CINEMAS（映画館の公式サイト）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/lumina-cover-800.webp" srcset="assets/img/works/lumina-cover-800.webp 800w, assets/img/works/lumina-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="LUMINA CINEMASのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/lumina-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">映画館・エンタメ施設</span></p>
+              <div class="work__body">
+                <h3 class="work__title">LUMINA CINEMAS<small>映画館の公式サイト</small></h3>
+                <p class="work__summary">上映作品を調べて、上映回と座席を選び、チケットを予約するまでをひとつのサイトで完結。選ぶものが多い手続きを、段階に分けて分かりやすくしました。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">上映スケジュール</li><li class="tag">座席指定の予約</li><li class="tag">フードの事前注文</li><li class="tag">劇場案内</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work reveal" data-id="tekoba">
+            <a class="work__link" href="#works/tekoba" aria-label="TEKOBA DIY（DIY支援のWebサービス）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/tekoba-cover-800.webp" srcset="assets/img/works/tekoba-cover-800.webp 800w, assets/img/works/tekoba-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="TEKOBA DIYのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/tekoba-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
+              <p class="work__industry">想定業種：<span class="work__industry-name">情報サービス・Webサービス</span></p>
+              <div class="work__body">
+                <h3 class="work__title">TEKOBA DIY<small>DIYを支援するWebサービス</small></h3>
+                <p class="work__summary">作品選びから材料と費用の計算、買い物リスト、制作の記録まで、DIYの手順を順番に進められるWebサービスです。</p>
+                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">材料・費用の計算</li><li class="tag">買い物リスト</li><li class="tag">制作の記録</li><li class="tag">おすすめ診断</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          </ul>
+
+        <div class="cta-band reveal">
+          <p class="cta-band__text"><b>「こんなサイトを、うちでも」と思ったら。</b>作品の一部分だけを参考にしたご相談も歓迎です。ご相談・お見積もりは無料です。</p>
+          <a class="btn btn--primary" href="#contact">無料で相談する<span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. 困りごと ============
          数字や調査結果は使わず、店の仕事の場面として書いています（根拠のない統計を載せないため）。 -->
     <section class="worry" aria-labelledby="worry-title">
       <div class="container worry__inner">
@@ -179,7 +302,7 @@
     </section>
 
 
-    <!-- ============ 3. 整えられること・Instagram ============ -->
+    <!-- ============ 4. 整えられること・Instagram ============ -->
     <section class="section services" id="services" data-section aria-labelledby="services-title">
       <div class="container">
         <header class="sec-head sec-head--row reveal">
@@ -227,11 +350,11 @@
       </div>
     </section>
 
-    <!-- ============ 4. 料金・プラン ============
+    <!-- ============ 5. 料金・プラン ============
          料金・募集条件はこのセクションに直接書いています（ここが正本です）。
          ・募集期間の終了日時：下の data-campaign-ends（過ぎると自動で「受付終了」表示）
-         ・残りの募集枠：<span data-campaign-remaining> の数字（0 にすると「受付終了」表示。ファーストビューの表示も自動で同じ数字になります）
-         金額を変えるときは、ファーストビューと <head> の説明文（description）も合わせて変更してください。
+         ・残りの募集枠：<span data-campaign-remaining> の数字（0 にすると「受付終了」表示。この数字だけを変えれば反映されます）
+         金額を変えるときは、<head> の構造化データ（makesOffer）も合わせて変更してください。
     -->
     <section class="section pricing" id="pricing" data-section data-campaign-ends="2027-01-31T23:59:59+09:00" aria-labelledby="pricing-title">
       <div class="container">
@@ -396,7 +519,7 @@
       </div>
     </section>
 
-    <!-- ============ 5. 業種別の例 ============ -->
+    <!-- ============ 6. 業種別の例 ============ -->
     <section class="section industries" id="industries" data-section aria-labelledby="industries-title">
       <div class="container">
         <header class="sec-head sec-head--row reveal">
@@ -416,133 +539,6 @@
             <tr><th scope="row">会社・工務店・教室</th><td data-label="今のやり方">取引や応募、体験の前に、内容を確かめられる場所がない</td><td data-label="最初の一歩">事業内容や施工事例、コースと料金をまとめたホームページ</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <!-- ============ 6. 制作サンプル ============ -->
-    <section class="section works" id="works" data-section aria-labelledby="works-title">
-      <div class="container">
-        <header class="sec-head sec-head--row reveal">
-          <div>
-            <h2 class="sec-head__title" id="works-title">実際に触れる、<br>制作サンプル</h2>
-          </div>
-          <p class="sec-head__lead">どのサンプルにも、実際に操作できるデモがあります。選ぶと、想定した困りごとや工夫、PC・スマートフォンの画面をご覧いただけます。</p>
-        </header>
-
-        <p class="works__notice reveal"><b>掲載作品について</b>掲載している作品は、業種やお店を想定して制作した<strong>自主制作のサンプル（コンセプト作品）</strong>です。実在のお店・企業からご依頼いただいた制作物ではありません。</p>
-
-        <ul class="works__grid" id="works-grid">
-          <li class="work reveal" data-id="harunoki">
-            <a class="work__link" href="#works/harunoki" aria-label="ハルノキ（カフェの公式サイト）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/harunoki-cover-800.webp" srcset="assets/img/works/harunoki-cover-800.webp 800w, assets/img/works/harunoki-cover-1600.webp 1600w" sizes="(min-width: 1100px) 60vw, (min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="ハルノキのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/harunoki-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">カフェ・飲食店</span></p>
-              <div class="work__body">
-                <p class="work__can">営業時間とメニューを、スマホですぐ確かめる</p>
-                <h3 class="work__title">ハルノキ<small>コーヒー店の公式サイト</small></h3>
-                <p class="work__summary">来店前に知りたいメニュー・営業時間・混み具合を、スマートフォンでもすぐ確かめられるコーヒー店のサイト。席の予約と、コーヒー豆のネット販売もひとつにまとめました。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">写真つきメニュー</li><li class="tag">今日の営業時間</li><li class="tag">席の予約</li><li class="tag">豆のネット販売</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-          <li class="work reveal" data-id="lueur">
-            <a class="work__link" href="#works/lueur" aria-label="Maison Lueur（美容室の予約サイト）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/lueur-cover-800.webp" srcset="assets/img/works/lueur-cover-800.webp 800w, assets/img/works/lueur-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="Maison Lueurのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/lueur-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">美容室・サロン</span></p>
-              <div class="work__body">
-                <p class="work__can">空きを見て予約し、お店は一覧で確認する</p>
-                <h3 class="work__title">Maison Lueur<small>美容室の公式サイト・予約管理</small></h3>
-                <p class="work__summary">電話だけでなくWebでも予約を受けたい美容室を想定。お客様は空き状況を見ながら予約でき、お店は予約とお客様の情報をひとつの管理画面で確認できます。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">空き状況カレンダー</li><li class="tag">Web予約</li><li class="tag">予約の変更・キャンセル</li><li class="tag">スタッフ用の管理画面</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-          <li class="work reveal" data-id="park">
-            <a class="work__link" href="#works/park" aria-label="大高緑地（公園の公式サイト）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/park-cover-800.webp" srcset="assets/img/works/park-cover-800.webp 800w, assets/img/works/park-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="大高緑地のトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/park-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">公園・公共施設</span></p>
-              <div class="work__body">
-                <p class="work__can">お知らせを、管理画面から自分で直す</p>
-                <h3 class="work__title">大高緑地<small>公園の公式サイト（管理画面つき）</small></h3>
-                <p class="work__summary">施設やイベント、お知らせを、専門知識がなくても管理画面から更新できる公式サイト。情報を自分たちで更新したい施設を想定しました。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">施設案内</li><li class="tag">イベント・お知らせ</li><li class="tag">園内マップ</li><li class="tag">管理画面で更新</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-          <li class="work reveal" data-id="tasklane">
-            <a class="work__link" href="#works/tasklane" aria-label="Tasklane（社内向けの作業管理ツール）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/tasklane-cover-800.webp" srcset="assets/img/works/tasklane-cover-800.webp 800w, assets/img/works/tasklane-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="Tasklaneのダッシュボード画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/tasklane-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">会社・チームの社内業務</span></p>
-              <div class="work__body">
-                <p class="work__can">作業の担当と期限を、1つの画面で見る</p>
-                <h3 class="work__title">Tasklane<small>社内向けの作業管理ツール</small></h3>
-                <p class="work__summary">チームの作業の担当・期限・進み具合をひとつの画面で確認できる業務用ツール。遅れや抜け漏れに早く気づけるようにしました。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">進み具合の一覧</li><li class="tag">カレンダー</li><li class="tag">担当・期限の管理</li><li class="tag">集計レポート</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-        </ul>
-        <details class="fold works__more">
-          <summary><h3>ほかのサンプルを見る</h3><span>ホテル・アパレル・映画館・Webサービスの4点</span></summary>
-          <ul class="works__grid">
-          <li class="work reveal" data-id="royal">
-            <a class="work__link" href="#works/royal" aria-label="THE ROYAL（ホテルの公式サイト）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/royal-cover-800.webp" srcset="assets/img/works/royal-cover-800.webp 800w, assets/img/works/royal-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="THE ROYALのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/royal-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">ホテル・宿泊施設</span></p>
-              <div class="work__body">
-                <h3 class="work__title">THE ROYAL<small>ホテルの公式サイト</small></h3>
-                <p class="work__summary">上質な雰囲気を写真と余白で伝えながら、空室検索から予約・確認・キャンセルまで迷わず進めるホテルのサイトです。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">空室検索</li><li class="tag">客室・プラン紹介</li><li class="tag">宿泊予約</li><li class="tag">よくある質問</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-          <li class="work reveal" data-id="kasane">
-            <a class="work__link" href="#works/kasane" aria-label="KASANE（アパレルブランドのネットショップ）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/kasane-cover-800.webp" srcset="assets/img/works/kasane-cover-800.webp 800w, assets/img/works/kasane-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="KASANEのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/kasane-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">アパレル・ネット販売</span></p>
-              <div class="work__body">
-                <h3 class="work__title">KASANE<small>アパレルブランドのネットショップ</small></h3>
-                <p class="work__summary">ブランドの静かな世界観を写真で伝えつつ、商品探しから購入手続きまでは迷わず進めるネットショップです。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">商品の絞り込み</li><li class="tag">色・サイズ選択</li><li class="tag">カート</li><li class="tag">ルックブック</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-          <li class="work reveal" data-id="lumina">
-            <a class="work__link" href="#works/lumina" aria-label="LUMINA CINEMAS（映画館の公式サイト）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/lumina-cover-800.webp" srcset="assets/img/works/lumina-cover-800.webp 800w, assets/img/works/lumina-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="LUMINA CINEMASのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/lumina-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">映画館・エンタメ施設</span></p>
-              <div class="work__body">
-                <h3 class="work__title">LUMINA CINEMAS<small>映画館の公式サイト</small></h3>
-                <p class="work__summary">上映作品を調べて、上映回と座席を選び、チケットを予約するまでをひとつのサイトで完結。選ぶものが多い手続きを、段階に分けて分かりやすくしました。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">上映スケジュール</li><li class="tag">座席指定の予約</li><li class="tag">フードの事前注文</li><li class="tag">劇場案内</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-          <li class="work reveal" data-id="tekoba">
-            <a class="work__link" href="#works/tekoba" aria-label="TEKOBA DIY（DIY支援のWebサービス）の詳細を見る">
-              <div class="work__media"><img src="assets/img/works/tekoba-cover-800.webp" srcset="assets/img/works/tekoba-cover-800.webp 800w, assets/img/works/tekoba-cover-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1600" height="1000" alt="TEKOBA DIYのトップ画面" loading="lazy" decoding="async"><span class="work__cat">サンプル作品</span><span class="work__phone" aria-hidden="true"><img src="assets/img/works/tekoba-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></span></div>
-              <p class="work__industry">想定業種：<span class="work__industry-name">情報サービス・Webサービス</span></p>
-              <div class="work__body">
-                <h3 class="work__title">TEKOBA DIY<small>DIYを支援するWebサービス</small></h3>
-                <p class="work__summary">作品選びから材料と費用の計算、買い物リスト、制作の記録まで、DIYの手順を順番に進められるWebサービスです。</p>
-                <ul class="work__tags" aria-label="このサイトでできること"><li class="tag">材料・費用の計算</li><li class="tag">買い物リスト</li><li class="tag">制作の記録</li><li class="tag">おすすめ診断</li></ul>
-                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
-              </div>
-            </a>
-          </li>
-          </ul>
-        </details>
-
-        <div class="cta-band reveal">
-          <p class="cta-band__text"><b>「こんなサイトを、うちでも」と思ったら。</b>作品の一部分だけを参考にしたご相談も歓迎です。ご相談・お見積もりは無料です。</p>
-          <a class="btn btn--primary" href="#contact">無料で相談する<span class="btn__arrow" aria-hidden="true">→</span></a>
-        </div>
       </div>
     </section>
 
@@ -879,11 +875,11 @@
         </div>
         <nav aria-label="フッターメニュー">
           <ul class="footer__nav">
+            <li><a href="#works">制作サンプル</a></li>
             <li><a href="#services">整えられること</a></li>
             <li><a href="#instagram">Instagramだけのお店へ</a></li>
             <li><a href="#pricing">料金・プラン</a></li>
             <li><a href="#industries">業種別の例</a></li>
-            <li><a href="#works">制作サンプル</a></li>
             <li><a href="#terms">ご契約・公開後について</a></li>
             <li><a href="#flow">進め方</a></li>
             <li><a href="#faq">よくある質問</a></li>
@@ -938,6 +934,6 @@
   <noscript><p class="noscript">作品の詳細表示・お問い合わせフォームを使うには JavaScript を有効にしてください。料金・制作サンプルの一覧・連絡先は、このままご覧いただけます。</p></noscript>
 
   <script src="assets/js/data.js?v=20261223-1" defer></script>
-  <script src="assets/js/main.js?v=20261223-1" defer></script>
+  <script src="assets/js/main.js?v=20261223-3" defer></script>
 </body>
 </html>
