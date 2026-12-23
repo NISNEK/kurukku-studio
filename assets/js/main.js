@@ -78,7 +78,7 @@
   window.matchMedia('(min-width: 1080px)').addEventListener('change', function (m) { if (m.matches && nav.classList.contains('is-open')) setMenu(false); });
 
   /* =========================================================
-     Scroll: header state / progress / to-top
+     Scroll: header state / to-top
      ========================================================= */
   var header = $('.header');
   var toTop = $('.to-top');
@@ -86,9 +86,6 @@
   var ticking = false;
   function onScroll() {
     var y = window.scrollY;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-    root.style.setProperty('--progress', p.toFixed(4));
     header.classList.toggle('is-scrolled', y > 24);
     var hide = y > 480 && y > lastY + 4 && !nav.classList.contains('is-open');
     if (hide) header.classList.add('is-hidden');
@@ -561,29 +558,6 @@
   var prices = $$('[data-plan-price]').map(function (el) { return el.textContent.trim(); });
   if (prices.some(function (p) { return p !== prices[0]; })) console.warn('[くるっくstudio] ページ内の料金表示が一致していません：', prices);
 
-  // 料金の数字：表示されたときに一度だけ、短く数え上げる（受付終了時・動きを減らす設定では行わない）
-  var priceEl = $('.offer__price b');
-  if (priceEl && offerOn && !reduceMotion && 'IntersectionObserver' in window) {
-    var finalText = priceEl.textContent;
-    var target = parseInt(finalText.replace(/[^0-9]/g, ''), 10);
-    var priceIo = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) return;
-      priceIo.disconnect();
-      var t0 = null, dur = 900;
-      function step(t) {
-        if (t0 === null) t0 = t;
-        var k = Math.min(1, (t - t0) / dur);
-        var v = Math.round(target * (1 - Math.pow(1 - k, 3)) / 100) * 100;
-        priceEl.textContent = k < 1 ? v.toLocaleString('ja-JP') + '円' : finalText;
-        if (k < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-      // 描画が止まる環境（裏に回ったタブなど）でも、最後は必ず正しい金額に戻す
-      setTimeout(function () { priceEl.textContent = finalText; }, dur + 400);
-    }, { threshold: 0.6 });
-    priceIo.observe(priceEl);
-  }
-
   pricing.addEventListener('click', function (e) {
     var b = e.target.closest('[data-consult-offer]');
     if (!b) return;
@@ -627,8 +601,6 @@
       track.appendChild(c);
     });
     reel.classList.add('is-live');
-    $('.reel__ctrl', reel).hidden = false;
-    $('.reel__hint', reel).textContent = 'ドラッグでも動かせます';
 
     var setW = 0, starts = [], x = 0, v = 0, base = 0;
     var hover = false, paused = false, focused = false, onScreen = true, drag = null, glide = null;
@@ -640,7 +612,11 @@
       starts = originals.map(function (li) { return li.offsetLeft - all[0].offsetLeft; });
       base = window.innerWidth < 900 ? 24 : 38; // 1秒あたりに進む幅（px）
     }
-    function gutter() { return Math.max(20, Math.min(56, window.innerWidth * 0.04)); } // CSS の --gutter と同じ
+    // 見出しの左端とそろえる（CSS の .container と同じ計算）
+    function gutter() {
+      var w = document.documentElement.clientWidth;
+      return Math.max(20, Math.min(56, window.innerWidth * 0.04)) + Math.max(0, (w - 1240) / 2);
+    }
     // x は「左へ進んだ量」。0〜1組の幅の中で回し続ける
     function wrap(n) { return setW ? ((n % setW) + setW) % setW : 0; }
     function paint() { track.style.transform = 'translate3d(' + (-wrap(x)).toFixed(2) + 'px,0,0)'; }
@@ -698,6 +674,7 @@
       if (!drag || e.pointerId !== drag.id) return;
       if (e.timeStamp - drag.lastT > 90) v = 0; // 止めてから離したときは、勢いをつけない
       v = Math.max(-2600, Math.min(2600, v));
+      if (moved && e.pointerType !== 'mouse') paused = true; // 指で送ったあとは、勝手に動かさない
       drag = null;
       reel.classList.remove('is-dragging');
       wake();
@@ -718,34 +695,8 @@
       glide = null; v = 0; x += e.deltaX; paint();
     }, { passive: false });
 
-    /* ボタン・キーボード */
+    /* キーボード */
     function glideTo(to) { glide = { from: x, to: to, t0: performance.now() }; v = 0; last = glide.t0; run(); }
-    function step(dir) {
-      var pos = wrap(x + gutter()), n = starts.length, i, to;
-      if (dir > 0) {
-        for (i = 0; i < n && starts[i] <= pos + 4; i++);
-        to = i < n ? starts[i] : setW;
-      } else {
-        for (i = n - 1; i >= 0 && starts[i] >= pos - 4; i--);
-        to = i >= 0 ? starts[i] : starts[n - 1] - setW;
-      }
-      glideTo(x + (to - pos));
-    }
-    var toggle = $('[data-reel="toggle"]', reel);
-    function setPaused(on) {
-      paused = on;
-      reel.classList.toggle('is-paused', on);
-      toggle.setAttribute('aria-label', on ? '自動で流れる動きを再開する' : '自動で流れる動きを止める');
-      wake();
-    }
-    reel.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-reel]');
-      if (!b) return;
-      var act = b.getAttribute('data-reel');
-      if (act === 'toggle') { setPaused(!paused); return; }
-      setPaused(true); // 自分で送ったあとは、勝手に動かさない
-      step(act === 'next' ? 1 : -1);
-    });
     // Tab キーで作品を選んだときは止めて、その作品を画面内に出す
     track.addEventListener('focusin', function (e) {
       if (!e.target.matches(':focus-visible')) return;
