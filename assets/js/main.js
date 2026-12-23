@@ -113,7 +113,7 @@
   /* =========================================================
      Works（作品カードは index.html に直接書いています。詳細の中身は data.js）
      ========================================================= */
-  var grid = $('#works-grid');
+  var grid = $('#works'); // 先に見せる4点と、折りたたんだ4点の両方
   var cards = $$('.work', grid);
   var ORDER = cards.map(function (li) { return li.getAttribute('data-id'); });
 
@@ -179,7 +179,7 @@
 
     dlgBody.innerHTML =
       '<div class="wd">' +
-        '<div class="wd__bar"><p class="wd__crumb">制作実績 / <b>' + esc(c.title) + '</b></p>' + demoBar +
+        '<div class="wd__bar"><p class="wd__crumb">制作サンプル / <b>' + esc(c.title) + '</b></p>' + demoBar +
           '<button type="button" class="icon-btn" data-close aria-label="詳細を閉じる">×</button></div>' +
         '<header class="wd__head">' +
           '<p class="label">サンプル作品・想定業種：' + esc(c.industry) + '</p>' +
@@ -226,7 +226,7 @@
     dlg.scrollTop = 0;
     var closeBtn = dlg.querySelector('[data-close]'); if (closeBtn) closeBtn.focus();
     if (!fromHash && location.hash !== '#works/' + id) history.pushState(null, '', '#works/' + id);
-    document.title = c.title + '｜制作実績｜くるっくstudio';
+    document.title = c.title + '｜制作サンプル｜くるっくstudio';
   }
 
   var baseTitle = document.title;
@@ -239,7 +239,9 @@
     document.title = baseTitle;
     if (/^#works\//.test(location.hash)) history.pushState(null, '', '#works');
     var card = current && grid.querySelector('[data-id="' + current.id + '"] .work__link');
-    (card || lastFocus || document.body).focus({ preventScroll: true });
+    var fold = card && card.closest('details');
+    if (fold && !fold.open) card = lastFocus; // 折りたたみの中の作品は、開いた元の場所へ戻る
+    (card || document.body).focus({ preventScroll: true });
     current = null;
   });
 
@@ -255,7 +257,7 @@
     if (e.target === dlg) { closeWork(); return; } // 背景クリック
     if (e.target.closest('[data-close]')) { closeWork(); return; }
     var consult = e.target.closest('[data-consult]');
-    if (consult) { startConsult('制作実績の「' + consult.getAttribute('data-consult') + '」を見て、相談したいことがあります。\n'); return; }
+    if (consult) { startConsult('制作サンプルの「' + consult.getAttribute('data-consult') + '」を見て、相談したいことがあります。\n'); return; }
     var go = e.target.closest('[data-goto]');
     if (go) { openWork(go.getAttribute('data-goto')); return; }
     var z = e.target.closest('[data-zoom]');
@@ -395,6 +397,9 @@
       .catch(function () { st.textContent = 'コピーできませんでした。アドレスを選択してコピーしてください。'; });
   });
 
+  function picked(name) {
+    return $$('input[name="' + name + '"]:checked', form).map(function (i) { return i.value; }).join('、');
+  }
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var rules = {
     name: function (v) { return v.trim() ? '' : 'お名前を入力してください。'; },
@@ -404,9 +409,10 @@
     },
     message: function (v) {
       var n = v.trim().length;
-      if (!n) return 'ご相談内容を入力してください。';
-      if (n < 10) return 'ご相談内容は10文字以上で入力してください（現在 ' + n + ' 文字）。';
-      if (v.length > 1000) return 'ご相談内容は1000文字以内で入力してください。';
+      if (v.length > 1000) return 'くわしい内容は1000文字以内で入力してください。';
+      if (picked('topic')) return ''; // 「相談したいこと」を選んでいれば、文章は任意
+      if (!n) return '「相談したいこと」を選ぶか、くわしい内容を入力してください。';
+      if (n < 10) return 'くわしい内容は10文字以上で入力してください（現在 ' + n + ' 文字）。';
       return '';
     }
   };
@@ -432,27 +438,19 @@
     el.addEventListener('blur', function () { touched[n] = true; validateField(n); });
     el.addEventListener('input', function () { if (touched[n]) validateField(n); });
   });
-  // 書き出しの例文ボタン：押した文を「ご相談内容」の末尾に足して、続きを書けるようにする
-  $$('[data-quick]', form).forEach(function (b) {
-    b.addEventListener('click', function () {
-      var add = b.getAttribute('data-quick');
-      if (msg.value.indexOf(add) !== -1) { msg.focus(); return; }
-      var cur = msg.value.replace(/\s+$/, '');
-      msg.value = (cur ? cur + '\n' : '') + add;
-      count.textContent = msg.value.length;
-      if (touched.message) validateField('message');
-      msg.focus();
-      msg.setSelectionRange(msg.value.length, msg.value.length);
-    });
+  $$('input[name="topic"]', form).forEach(function (i) {
+    i.addEventListener('change', function () { if (touched.message) validateField('message'); });
   });
   msg.addEventListener('input', function () {
     count.textContent = msg.value.length;
     count.parentNode.classList.toggle('is-over', msg.value.length > 1000);
   });
 
-  var LABELS = { name: 'お名前', company: '会社名・店舗名', email: 'メール', monitor: '初回限定・実績制作プラン', message: 'ご相談内容' };
+  var LABELS = { topic: '相談したいこと', way: '今の受付方法', name: 'お名前', company: '会社名・店舗名', email: 'メール', monitor: '初回限定・実績制作プラン', message: 'くわしい内容' };
   function values() {
     return {
+      topic: picked('topic'),
+      way: picked('way'),
       name: form.elements.name.value.trim(),
       company: form.elements.company.value.trim(),
       email: form.elements.email.value.trim(),
@@ -463,7 +461,8 @@
   function mailBody(v) {
     return 'お名前：' + v.name + '\n' + (v.company ? '会社名・店舗名：' + v.company + '\n' : '') +
       'メール：' + v.email + '\n' + (v.monitor ? '初回限定・実績制作プラン：' + v.monitor + '\n' : '') +
-      '\n' + v.message + '\n';
+      (v.topic ? '\n相談したいこと：' + v.topic + '\n' : '') + (v.way ? '今の受付方法：' + v.way + '\n' : '') +
+      (v.message ? '\n' + v.message + '\n' : '');
   }
 
   form.addEventListener('submit', function (e) {
@@ -483,10 +482,10 @@
     }
     errBox.hidden = true;
     var v = values();
-    $('#confirm-list').innerHTML = ['name', 'company', 'email', 'monitor', 'message'].filter(function (k) { return v[k]; }).map(function (k) {
+    $('#confirm-list').innerHTML = ['topic', 'way', 'name', 'company', 'email', 'monitor', 'message'].filter(function (k) { return v[k]; }).map(function (k) {
       return '<div><dt>' + LABELS[k] + '</dt><dd>' + esc(v[k]) + '</dd></div>';
     }).join('');
-    var subject = '【くるっくstudio】ホームページ制作のご相談（' + v.name + ' 様）';
+    var subject = '【くるっくstudio】ご相談（' + v.name + ' 様）';
     $('#form-send').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody(v));
     form.hidden = true;
     result.hidden = false;
@@ -611,40 +610,7 @@
   }
 
   /* =========================================================
-     ファーストビューの制作例：スクロールに合わせて、PCとスマホをわずかにずらす
-     （マウス操作の広い画面のみ。動きを減らす設定では行わない）
-     ========================================================= */
-  var parallaxEls = $$('[data-parallax]');
-  if (parallaxEls.length && finePointer && !reduceMotion) {
-    var wide = window.matchMedia('(min-width: 1080px)');
-    var pTick = false;
-    var parallax = function () {
-      pTick = false;
-      var y = wide.matches ? Math.min(window.scrollY, window.innerHeight) : 0;
-      parallaxEls.forEach(function (el) {
-        el.style.transform = y ? 'translate3d(0,' + (y * parseFloat(el.getAttribute('data-parallax'))).toFixed(1) + 'px,0)' : '';
-      });
-    };
-    window.addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(parallax); } }, { passive: true });
-    wide.addEventListener('change', parallax);
-  }
-
-  /* =========================================================
-     作品が流れる帯：止める／動かすボタン（動きを減らす設定では最初から止まっているので出さない）
-     ========================================================= */
-  var marquee = $('.marquee');
-  var mqBtn = marquee ? $('.marquee__pause', marquee) : null;
-  if (mqBtn && !reduceMotion) {
-    mqBtn.hidden = false;
-    mqBtn.addEventListener('click', function () {
-      var paused = marquee.classList.toggle('is-paused');
-      mqBtn.setAttribute('aria-pressed', String(paused));
-      mqBtn.textContent = paused ? '動きを再開する' : '動きを止める';
-    });
-  }
-
-  /* =========================================================
-     制作実績：スマートフォン画面を、スクロールに合わせてわずかに上下させる
+     制作サンプル：スマートフォン画面を、スクロールに合わせてわずかに上下させる
      （マウス操作の広い画面のみ。動きを減らす設定では行わない）
      ========================================================= */
   var phones = $$('.work__phone');
@@ -677,10 +643,18 @@
   // （描画前にブラウザが移動すると、位置が上にずれるため）
   var initialHash = location.hash;
   function jumpToSection() {
-    if (!/^#(reasons|industries|works|flow|pricing|after|terms|about|faq|contact)$/.test(initialHash) || location.hash !== initialHash) return;
+    if (!/^#(reasons|services|instagram|industries|works|flow|pricing|after|terms|about|faq|contact)$/.test(initialHash) || location.hash !== initialHash) return;
     var target = document.querySelector(initialHash);
     if (target) target.scrollIntoView({ behavior: 'auto' });
   }
+  // 折りたたみ（追加料金・お支払い・ご契約）へのリンクは、開いてから移動する
+  function openFold() {
+    var t = /^#(payment|terms|after|extra)$/.test(location.hash) && document.querySelector(location.hash === '#after' ? '#terms' : location.hash);
+    if (t) { t.open = true; t.scrollIntoView({ behavior: 'auto' }); }
+  }
+  window.addEventListener('hashchange', openFold);
+  document.addEventListener('click', function (e) { if (e.target.closest('a[href="#terms"], a[href="#payment"], a[href="#extra"]')) setTimeout(openFold, 0); });
+  openFold();
   requestAnimationFrame(jumpToSection);
   window.addEventListener('load', jumpToSection);
 })();
