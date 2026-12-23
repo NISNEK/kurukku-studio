@@ -189,20 +189,20 @@
         '</header>' + hero +
         '<div class="wd__cols">' +
           '<dl class="wd__meta">' +
-            '<div><dt>制作区分</dt><dd>自主制作のサンプル（コンセプト作品）<small>実在のお店・企業からのご依頼ではありません</small></dd></div>' +
+            '<div><dt>制作区分</dt><dd>自主制作のサンプル（コンセプト作品）<small>実在のお店・企業・施設からのご依頼ではありません</small></dd></div>' +
             '<div><dt>想定業種</dt><dd>' + esc(c.industry) + '</dd></div>' +
             '<div><dt>対応画面</dt><dd>PC・スマートフォン</dd></div>' +
             (w.note ? '<div><dt>補足</dt><dd>' + esc(w.note) + '</dd></div>' : '') +
           '</dl>' +
           '<div class="wd__main">' +
             '<dl class="wd__brief">' +
-              '<div><dt>想定したお客様</dt><dd>' + esc(w.users) + '</dd></div>' +
-              '<div><dt>解決したい課題</dt><dd>' + esc(w.problem) + '</dd></div>' +
+              '<div><dt>想定した利用者</dt><dd>' + esc(w.users) + '</dd></div>' +
+              '<div><dt>想定した課題</dt><dd>' + esc(w.problem) + '</dd></div>' +
             '</dl>' +
             '<section class="wd__sec"><h3 class="wd__h">このサイトでできること</h3>' + list(w.features) + '</section>' +
             '<section class="wd__sec"><h3 class="wd__h">デザインの工夫</h3>' + list(w.design) + '</section>' +
             gallery +
-            '<div class="wd__cta"><p><b>「こんなサイトを、うちでも」と思ったら。</b>この作品の一部分を参考にしたご相談も歓迎です。ご相談・お見積もりは無料です。</p>' +
+            '<div class="wd__cta"><p>この作品のデザインや機能を参考に、ご希望の内容をお知らせください。</p>' +
               '<button type="button" class="btn btn--primary" data-consult="' + esc(c.title) + '">この作品を参考に相談する<span class="btn__arrow" aria-hidden="true">→</span></button></div>' +
           '</div>' +
         '</div>' +
@@ -444,7 +444,7 @@
     count.parentNode.classList.toggle('is-over', msg.value.length > 1000);
   });
 
-  var LABELS = { topic: '相談したいこと', way: '今の受付方法', name: 'お名前', company: '会社名・店舗名', email: 'メール', monitor: '初回限定・実績制作プラン', message: 'くわしい内容' };
+  var LABELS = { topic: '相談したいこと', way: '今お使いのもの', name: 'お名前', company: '会社名・店舗名', email: 'メール', monitor: '初回限定・実績制作プラン', message: 'くわしい内容' };
   function values() {
     return {
       topic: picked('topic'),
@@ -459,7 +459,7 @@
   function mailBody(v) {
     return 'お名前：' + v.name + '\n' + (v.company ? '会社名・店舗名：' + v.company + '\n' : '') +
       'メール：' + v.email + '\n' + (v.monitor ? '初回限定・実績制作プラン：' + v.monitor + '\n' : '') +
-      (v.topic ? '\n相談したいこと：' + v.topic + '\n' : '') + (v.way ? '今の受付方法：' + v.way + '\n' : '') +
+      (v.topic ? '\n相談したいこと：' + v.topic + '\n' : '') + (v.way ? '今お使いのもの：' + v.way + '\n' : '') +
       (v.message ? '\n' + v.message + '\n' : '');
   }
 
