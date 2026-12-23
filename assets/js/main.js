@@ -563,7 +563,7 @@
     if (!b) return;
     e.preventDefault();
     var mon = form.elements.monitor; if (mon && offerOn) mon.checked = true;
-    startConsult($('#offer-title').textContent + '（' + prices[0] + '・税込）での制作を相談したいです。\n');
+    startConsult(offerOn ? '初回限定・実績制作プラン（' + prices[0] + '・税込）での制作を相談したいです。\n' : 'ホームページの制作を相談したいです。\n');
   });
 
   /* =========================================================
