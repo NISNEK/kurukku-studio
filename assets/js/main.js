@@ -239,7 +239,9 @@
     document.title = baseTitle;
     if (/^#works\//.test(location.hash)) history.pushState(null, '', '#works');
     var card = current && grid.querySelector('[data-id="' + current.id + '"] .work__link');
-    (card || lastFocus || document.body).focus({ preventScroll: true });
+    // 最初の画面や業種の欄から開いたときは、そこへ戻す（離れた一覧へ飛ばさない）
+    var back = lastFocus && lastFocus.closest && lastFocus.closest('#reel, .trades') ? lastFocus : card;
+    (back || lastFocus || document.body).focus({ preventScroll: true });
     current = null;
   });
 
@@ -336,7 +338,7 @@
   /* =========================================================
      Reveal on scroll & scroll spy
      ========================================================= */
-  var revealEls = $$('.reveal');
+  var revealEls = $$('.reveal, .work');
   // 並んだ要素（カード・手順など）は、上から順に少しずつ表示する（4つごとに遅れをリセット）
   revealEls.forEach(function (el) {
     var sibs = $$(':scope > .reveal', el.parentNode);
@@ -608,21 +610,169 @@
   }
 
   /* =========================================================
-     最初の画面：下の画像を選ぶと、大きな画面を切り替える
+     最初の画面：横に流れる制作サンプル
+     ・ゆっくり自動で流れ、つなぎ目なく繰り返す（一覧をもう1組、後ろに複製する）
+     ・マウスを乗せている間は止まり、ドラッグ・スワイプ・横スクロール・矢印ボタンでも動かせる
+     ・画面の外、裏のタブ、詳細を開いている間は計算しない
+     ・動きを減らす設定では何もしない（CSS の普通の横スクロールのまま）
      ========================================================= */
-  var hw = $('#hero-works');
-  hw.addEventListener('click', function (e) {
-    var b = e.target.closest('.hero-works__thumb');
-    if (!b) return;
-    var id = b.getAttribute('data-id'), name = b.getAttribute('data-name');
-    $$('.hero-works__thumb', hw).forEach(function (t) { t.setAttribute('aria-pressed', String(t === b)); });
-    $('.hero-works__main', hw).href = '#works/' + id;
-    var pc = $('.hero-works__pc', hw), sp = $('.hero-works__sp img', hw);
-    pc.src = WORK_IMG + id + '-cover-1600.webp'; pc.alt = name + 'のPC画面';
-    sp.src = WORK_IMG + id + '-sp-240.webp'; sp.alt = name + 'のスマートフォン画面';
-    $('.hero-works__name', hw).textContent = name;
-    $('.hero-works__kind', hw).textContent = b.getAttribute('data-kind');
-  });
+  function startReel(reel) {
+    var view = $('.reel__view', reel), track = $('.reel__track', reel);
+    var originals = $$('.reel__item', track);
+    originals.forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      $$('a', c).forEach(function (a) { a.tabIndex = -1; });
+      $$('img', c).forEach(function (m) { m.loading = 'lazy'; m.removeAttribute('fetchpriority'); });
+      track.appendChild(c);
+    });
+    reel.classList.add('is-live');
+    $('.reel__ctrl', reel).hidden = false;
+    $('.reel__hint', reel).textContent = 'ドラッグでも動かせます';
+
+    var setW = 0, starts = [], x = 0, v = 0, base = 0;
+    var hover = false, paused = false, focused = false, onScreen = true, drag = null, glide = null;
+    var raf = 0, last = 0, moved = false;
+
+    function measure() {
+      var all = track.children;
+      setW = all[originals.length].offsetLeft - all[0].offsetLeft;
+      starts = originals.map(function (li) { return li.offsetLeft - all[0].offsetLeft; });
+      base = window.innerWidth < 900 ? 24 : 38; // 1秒あたりに進む幅（px）
+    }
+    function gutter() { return Math.max(20, Math.min(56, window.innerWidth * 0.04)); } // CSS の --gutter と同じ
+    // x は「左へ進んだ量」。0〜1組の幅の中で回し続ける
+    function wrap(n) { return setW ? ((n % setW) + setW) % setW : 0; }
+    function paint() { track.style.transform = 'translate3d(' + (-wrap(x)).toFixed(2) + 'px,0,0)'; }
+    function idle() { return paused || focused || hover; }
+
+    function needsFrame() {
+      if (!onScreen || document.hidden || dlg.open) return false;
+      return !!(drag || glide || Math.abs(v) > 0.4 || !idle());
+    }
+    function run() { if (!raf && needsFrame()) raf = requestAnimationFrame(frame); }
+    function wake() { last = performance.now(); run(); }
+    function frame(t) {
+      raf = 0;
+      var dt = Math.max(0, Math.min(0.05, (t - last) / 1000)); last = t;
+      if (glide) {
+        var k = Math.max(0, Math.min(1, (t - glide.t0) / 700)), e = 1 - Math.pow(1 - k, 4);
+        x = glide.from + (glide.to - glide.from) * e;
+        if (k === 1) { glide = null; v = 0; }
+      } else if (!drag) {
+        // 急に止まったり動いたりせず、なめらかに速さを変える。ドラッグの勢いもここで落ち着く
+        var target = idle() ? 0 : base;
+        v += (target - v) * (1 - Math.exp(-dt * (Math.abs(v) > base * 1.5 ? 2.6 : 5)));
+        x += v * dt;
+      }
+      paint();
+      run();
+    }
+
+    /* マウスを乗せている間は止める（タッチでは対象外） */
+    view.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    view.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; wake(); } });
+
+    /* ドラッグ・スワイプ。縦方向の動きはブラウザに任せる（touch-action: pan-y） */
+    view.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      glide = null; moved = false; v = 0;
+      drag = { id: e.pointerId, x0: e.clientX, from: x, lastX: e.clientX, lastT: e.timeStamp };
+      wake();
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0;
+      if (!moved && Math.abs(dx) > 6) {
+        moved = true;
+        reel.classList.add('is-dragging');
+        try { view.setPointerCapture(e.pointerId); } catch (err) { /* 指やボタンがすでに離れている場合 */ }
+      }
+      if (!moved) return;
+      x = drag.from - dx;
+      var dt = Math.max(1, e.timeStamp - drag.lastT);
+      v = 0.7 * (-(e.clientX - drag.lastX) / dt * 1000) + 0.3 * v;
+      drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+    });
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (e.timeStamp - drag.lastT > 90) v = 0; // 止めてから離したときは、勢いをつけない
+      v = Math.max(-2600, Math.min(2600, v));
+      drag = null;
+      reel.classList.remove('is-dragging');
+      wake();
+      setTimeout(function () { moved = false; }, 0);
+    }
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    view.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    // ドラッグして離したときに、作品の詳細が開かないようにする
+    view.addEventListener('click', function (e) {
+      if (!moved) return;
+      e.preventDefault(); e.stopPropagation(); moved = false;
+    }, true);
+    // トラックパッドの横スクロール
+    view.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      glide = null; v = 0; x += e.deltaX; paint();
+    }, { passive: false });
+
+    /* ボタン・キーボード */
+    function glideTo(to) { glide = { from: x, to: to, t0: performance.now() }; v = 0; last = glide.t0; run(); }
+    function step(dir) {
+      var pos = wrap(x + gutter()), n = starts.length, i, to;
+      if (dir > 0) {
+        for (i = 0; i < n && starts[i] <= pos + 4; i++);
+        to = i < n ? starts[i] : setW;
+      } else {
+        for (i = n - 1; i >= 0 && starts[i] >= pos - 4; i--);
+        to = i >= 0 ? starts[i] : starts[n - 1] - setW;
+      }
+      glideTo(x + (to - pos));
+    }
+    var toggle = $('[data-reel="toggle"]', reel);
+    function setPaused(on) {
+      paused = on;
+      reel.classList.toggle('is-paused', on);
+      toggle.setAttribute('aria-label', on ? '自動で流れる動きを再開する' : '自動で流れる動きを止める');
+      wake();
+    }
+    reel.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-reel]');
+      if (!b) return;
+      var act = b.getAttribute('data-reel');
+      if (act === 'toggle') { setPaused(!paused); return; }
+      setPaused(true); // 自分で送ったあとは、勝手に動かさない
+      step(act === 'next' ? 1 : -1);
+    });
+    // Tab キーで作品を選んだときは止めて、その作品を画面内に出す
+    track.addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      focused = true; view.scrollLeft = 0;
+      var i = originals.indexOf(e.target.closest('.reel__item'));
+      if (i < 0) return;
+      var d = Math.max(1, starts[i] - gutter()) - wrap(x); // 先頭の作品は、複製ではなく本体が見える位置まで
+      if (d > setW / 2) d -= setW; else if (d < -setW / 2) d += setW;
+      glideTo(x + d);
+    });
+    track.addEventListener('focusout', function () { focused = false; wake(); });
+
+    /* 見えていないときは止める */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { onScreen = en[en.length - 1].isIntersecting; wake(); }).observe(view);
+    }
+    document.addEventListener('visibilitychange', wake);
+    dlg.addEventListener('close', function () { hover = false; wake(); });
+    window.addEventListener('resize', function () {
+      var r = setW ? wrap(x) / setW : 0;
+      measure(); x = r * setW; paint();
+    });
+
+    measure(); x = -gutter(); paint(); wake();
+  }
+  var reelEl = $('#reel');
+  if (reelEl && !reduceMotion && window.PointerEvent) startReel(reelEl);
 
   /* =========================================================
      制作サンプル：スマートフォン画面を、スクロールに合わせてわずかに上下させる
@@ -640,7 +790,7 @@
         var r = el.parentNode.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
         var k = ((r.top + r.height / 2) - vh / 2) / vh; // 画面中央で 0
-        el.style.translate = '0 ' + (k * -36).toFixed(1) + 'px';
+        el.style.translate = '0 ' + (k * 70).toFixed(1) + 'px';
       });
     };
     window.addEventListener('scroll', function () { if (!wTick) { wTick = true; requestAnimationFrame(drift); } }, { passive: true });
