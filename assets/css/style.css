@@ -942,7 +942,6 @@ dialog::backdrop { background: rgba(14, 15, 18, 0.6); backdrop-filter: blur(4px)
    ========================================================= */
 .hero__eyebrow { font-size: clamp(14px, 1.3vw, 17px); color: var(--ink); letter-spacing: 0.02em; }
 .hero__title { font-size: clamp(27px, 7.9vw, 58px); line-height: 1.32; letter-spacing: -0.02em; margin-block: 14px 26px; }
-.hero__title .hero__line:not(:last-child) { margin-left: -0.45em; } /* かぎかっこの余白をそろえる */
 
 @media (min-width: 1080px) {
   .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head visual" "body visual" "facts facts"; grid-template-rows: auto 1fr auto; column-gap: clamp(32px, 4vw, 64px); }
@@ -1105,7 +1104,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .worry__list li, .fix, .insta, .ca
 .works__grid--more .work .work__link { display: flex; flex-direction: column; }
 .works__grid--more .work .work__media { width: 100%; padding: 0; background: none; border-radius: 10px; }
 .works__grid--more .work__media > img { box-shadow: var(--shadow-sm); }
-.works__grid--more :is(.work__phone, .work__cat, .work__summary, .work__tags, .work__more) { display: none; }
+.works__grid--more :is(.work__phone, .work__cat, .work__tags, .work__more) { display: none; }
 .works__grid--more .work__industry::before { display: none; }
 .works__grid--more .work__industry { margin-top: 12px; align-self: flex-start; }
 .works__grid--more .work__body { padding-top: 4px; }
@@ -1118,3 +1117,20 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .worry__list li, .fix, .insta, .ca
 .faq { background: var(--bg); }
 .about { background: var(--bg-2); }
 .contact { background: var(--bg); }
+
+/* 文章の全面改善（2026-12-23）にともなう調整 */
+.if-ended { display: none; }
+.is-offer-ended .if-ended { display: inline; }
+.hero__title { font-size: clamp(32px, 10.4vw, 64px); line-height: 1.3; }
+.hero__lead + .hero__lead { margin-top: -10px; }
+.hero__micro { font-weight: 700; }
+@media (min-width: 1080px) { .hero__title { font-size: clamp(44px, 4.5vw, 66px); line-height: 1.26; } }
+.sec-head__lead p + p { margin-top: 0.7em; }
+.services__sub { margin-bottom: 14px; font-size: clamp(18px, 2vw, 22px); font-weight: 900; }
+.insta__note { font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+.insta__note .text-link { display: inline; }
+@media (min-width: 900px) { .insta__note { grid-column: 1 / -1; } }
+@media (max-width: 599px) { .insta__cols h4 { min-height: 0; } }
+.sec-head__lead .text-link, .offer__specs .text-link { display: inline; }
+.works__grid--more .work__summary { font-size: 14px; line-height: 1.75; }
+@media (max-width: 599px) { .works__grid--more .work__summary { font-size: 13px; } }
