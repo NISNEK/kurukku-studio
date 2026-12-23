@@ -725,6 +725,34 @@
   if (reelEl && !reduceMotion && window.PointerEvent) startReel(reelEl);
 
   /* =========================================================
+     Instagramとの使い分け：読んでいる項目に合わせて、2つの画面を切り替える
+     ========================================================= */
+  var duo = $('.duo');
+  if (duo) {
+    var duoSteps = $$('.duo-step', duo), duoStage = $('.duo-stage', duo), duoTick = false;
+    var syncDuo = function () {
+      duoTick = false;
+      var box = duo.getBoundingClientRect(), vh = window.innerHeight;
+      if (box.bottom < 0 || box.top > vh) return;
+      // 画面が上に固定される幅では、その下の読む範囲の中ほどを基準にする
+      var side = duoStage.getBoundingClientRect().right <= duoSteps[0].getBoundingClientRect().left;
+      var line = side ? vh * 0.5 : vh * 0.62;
+      var now = 0;
+      duoSteps.forEach(function (li, i) { if (li.getBoundingClientRect().top <= line) now = i; });
+      duoSteps.forEach(function (li, i) {
+        var r = li.getBoundingClientRect();
+        li.style.setProperty('--p', Math.max(0, Math.min(1, (line - r.top) / r.height)).toFixed(3));
+        li.classList.toggle('is-now', i === now);
+      });
+      if (duo.getAttribute('data-step') !== String(now + 1)) duo.setAttribute('data-step', String(now + 1));
+    };
+    var askDuo = function () { if (!duoTick) { duoTick = true; requestAnimationFrame(syncDuo); } };
+    window.addEventListener('scroll', askDuo, { passive: true });
+    window.addEventListener('resize', askDuo);
+    syncDuo();
+  }
+
+  /* =========================================================
      Start
      ========================================================= */
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
