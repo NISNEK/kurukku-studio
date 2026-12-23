@@ -665,7 +665,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
 .reel.is-dragging .reel__view, .reel.is-dragging a { cursor: grabbing; }
 .reel__item { flex: none; margin-right: clamp(14px, 1.6vw, 26px); scroll-snap-align: start; scroll-margin-left: var(--gutter); }
 .reel__link { display: block; color: inherit; text-decoration: none; }
-.reel.is-live .reel__link { cursor: inherit; }
+.reel.is-live .reel__link { cursor: pointer; }
 .reel__media { isolation: isolate; position: relative; display: block; overflow: hidden; height: calc(var(--h) * var(--k, 1)); aspect-ratio: var(--ar, 1.6); border-radius: 6px; background: var(--tone); }
 .reel__pc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 0); transition: transform 1.1s var(--out); }
 .reel__link:hover .reel__pc { transform: scale(1.045); }
@@ -713,7 +713,8 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
 .reel__view { animation: reelIn 1.3s var(--out) 0.1s backwards; }
 .hero__body { animation: softIn 0.8s ease 0.45s backwards; }
 
-/* ---- 2. 制作サンプル：作品ごとに大きさと位置を変える ---- */
+/* ---- 2. 制作サンプルの一覧：JavaScript が使えないときだけ表示（ふだんは最初の画面の流れる作品から開く） ---- */
+.js .works { display: none; }
 .works { background: var(--bg); padding-top: clamp(48px, 5vw, 72px); overflow: clip; }
 .works__notice { max-width: 46em; margin: calc(-1 * clamp(12px, 2vw, 28px)) 0 clamp(32px, 4vw, 56px); padding: 0; border: 0; background: none; font-size: 14px; line-height: 1.85; color: var(--ink-2); }
 .works__notice b { display: block; color: var(--ink); }
@@ -773,17 +774,6 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
   .work[data-id="lumina"] { grid-column: 1 / 7; }
   .work[data-id="tekoba"] { grid-column: 7 / -1; --ar: 1.6; margin-top: clamp(40px, 5vw, 72px); }
 }
-/* 表示されるとき：画像の幕が開き、少し引いた大きさに落ち着く。作品ごとに開く向きを変える */
-.js .work .work__media { clip-path: var(--mask, inset(100% 0 0 0)); transition: clip-path 1.25s var(--out); }
-.js .work .work__media > img { scale: 1.14; transition: scale 1.7s var(--out), transform 1.3s var(--out); }
-.js .work :is(.work__industry, .work__body) { opacity: 0; transition: opacity 0.8s ease 0.35s; }
-.js .work.is-in .work__media { clip-path: inset(0 0 0 0 round 0); }
-.js .work.is-in .work__media > img { scale: 1; }
-.js .work.is-in :is(.work__industry, .work__body) { opacity: 1; }
-.work[data-id="harunoki"], .work[data-id="tasklane"] { --mask: inset(0 100% 0 0); }
-.work[data-id="royal"] { --mask: inset(0 0 0 100%); }
-.work[data-id="kasane"] { --mask: inset(0 22% 0 22%); }
-
 .cta-band { display: grid; gap: 24px 48px; margin-top: clamp(48px, 5vw, 72px); padding: 28px 0 0; border-top: 2px solid var(--ink); border-radius: 0; background: none; }
 .cta-band__text { font-size: 15.5px; line-height: 1.9; color: var(--ink-2); }
 .cta-band__text b { display: block; color: var(--ink); font-weight: 900; margin-bottom: 8px; font-size: clamp(20px, 2vw, 28px); line-height: 1.3; letter-spacing: -0.02em; }
@@ -1021,12 +1011,11 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
 
 /* ---- 動きを減らす設定・印刷：はじめから全部見せる ---- */
 @media (prefers-reduced-motion: reduce) {
-  .js .work .work__media, .js .sec-head .sec-head__title, .js .about__statement .about__catch { clip-path: none; transform: none; }
-  .js .work .work__media > img { scale: 1; }
+  .js .sec-head .sec-head__title, .js .about__statement .about__catch { clip-path: none; transform: none; }
   .js :is(.work__industry, .work__body, .sec-head__lead, .about__bird, .fix.reveal > *, .trade.reveal > *, .flow-step.reveal > *) { opacity: 1; transform: none; }
   .js :is(.fix.reveal, .flow-step.reveal)::before { transform: none; }
 }
 @media print {
-  .js .work .work__media, .js .sec-head .sec-head__title, .js .about__statement .about__catch { clip-path: none; transform: none; }
+  .js .sec-head .sec-head__title, .js .about__statement .about__catch { clip-path: none; transform: none; }
   .js :is(.work__industry, .work__body, .sec-head__lead, .about__bird, .fix.reveal > *, .trade.reveal > *, .flow-step.reveal > *, .insta__col.reveal) { opacity: 1 !important; transform: none !important; }
 }
