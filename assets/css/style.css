@@ -578,12 +578,7 @@ dialog::backdrop { background: rgba(14, 15, 18, 0.6); backdrop-filter: blur(4px)
 }
 
 /* ---------- 10. Hero additions ---------- */
-.hero__campaign { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-bottom: 22px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.5; text-decoration: none; transition: transform 0.3s var(--ease), border-color 0.3s; }
-.hero__campaign:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-.hero__campaign-badge { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--cta); color: var(--cta-ink); font-size: 12px; }
-.hero__campaign-badge b { font: 700 14px/1 var(--ff-en); margin: 0 1px; }
-.hero__campaign > span:last-child { color: var(--cta); }
-@media (max-width: 599px) { .hero__campaign { font-size: 12px; } .hero__eyebrow { font-size: 12px; } }
+@media (max-width: 599px) { .hero__eyebrow { font-size: 12px; } }
 
 /* ---------- 11. Pricing ---------- */
 .pricing { background: var(--bg); }
@@ -808,8 +803,6 @@ dialog::backdrop { background: rgba(14, 15, 18, 0.6); backdrop-filter: blur(4px)
    20. 募集状況「先着3件・残り○件」
    煽らず、事実として読み取れる強さにとどめる（色はCTAのオレンジを増やさない）
    ========================================================= */
-.hero__campaign-left { font-weight: 700; }
-.hero__campaign-left b { font: 700 14px/1 var(--ff-en); margin: 0 1px; }
 .offer__left { display: inline-block; margin-left: 10px; padding: 1px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--tint); color: var(--ink); font-weight: 700; font-size: 13px; line-height: 1.6; }
 .offer__left span { font: 700 15px/1 var(--ff-en); margin: 0 2px; }
 
@@ -945,35 +938,18 @@ dialog::backdrop { background: rgba(14, 15, 18, 0.6); backdrop-filter: blur(4px)
 
 /* =========================================================
    23. 店舗向けの構成（2026-12-23）
-   受付が整う図／困りごと／整えられること／Instagram／業種別の例／折りたたみ
+   困りごと／整えられること／Instagram／業種別の例／折りたたみ
    ========================================================= */
 .hero__eyebrow { font-size: clamp(14px, 1.3vw, 17px); color: var(--ink); letter-spacing: 0.02em; }
 .hero__title { font-size: clamp(27px, 7.9vw, 58px); line-height: 1.32; letter-spacing: -0.02em; margin-block: 14px 26px; }
 .hero__title .hero__line:not(:last-child) { margin-left: -0.45em; } /* かぎかっこの余白をそろえる */
 
-/* 受付が整う図 */
-.before-after { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; margin-top: 40px; max-width: 620px; }
-.memo { padding: 18px 18px 26px; background: #fff3c4; color: #4a4330; font-size: 14px; font-weight: 500; line-height: 1.75; transform: rotate(-2.5deg); box-shadow: var(--shadow-sm); }
-.memo p + p { margin-top: 8px; }
-.memo__label { font-size: 12px; font-weight: 700; }
-.memo__miss { color: #a3271f; font-weight: 700; }
-.order-slip { margin: 44px 0 0 -14px; padding: 20px 22px 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--blue); box-shadow: var(--shadow); position: relative; }
-.order-slip__label { font-size: 13px; font-weight: 700; color: var(--blue); }
-.order-slip dl { margin-top: 6px; }
-.order-slip dl div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
-.order-slip dt { font-size: 13px; color: var(--muted); }
-.order-slip dd { font-weight: 700; }
-.before-after__arrow { position: absolute; z-index: 1; left: 40%; top: 18px; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; border-radius: 50%; background: var(--navy); color: #fff; }
-[data-theme="dark"] .before-after__arrow { background: var(--blue); color: #141a26; }
-.before-after figcaption { grid-column: 1 / -1; margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.7; }
 @media (min-width: 1080px) {
-  .hero__inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); grid-template-areas: "head visual" "body visual" "facts facts"; grid-template-rows: auto 1fr auto; column-gap: clamp(32px, 4vw, 64px); }
-  .hero__title { font-size: clamp(44px, 4vw, 56px); }
-  .before-after { grid-area: visual; align-self: center; margin-top: 56px; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head visual" "body visual" "facts facts"; grid-template-rows: auto 1fr auto; column-gap: clamp(32px, 4vw, 64px); }
+  .hero__title { font-size: clamp(38px, 3.55vw, 51px); }
   .hero__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; }
   .hero__facts li:nth-child(n+2) { padding-left: 20px; border-left: 1px solid var(--line); }
 }
-@media (max-width: 420px) { .memo { padding: 14px 12px 20px; font-size: 13px; } .order-slip { padding: 16px 14px 8px; } .order-slip dl div { font-size: 14px; grid-template-columns: 4.6em minmax(0, 1fr); } .order-slip dt { font-size: 12px; } }
 
 /* 困りごと */
 .worry__list { border-top: 1px solid rgba(255, 255, 255, 0.24); }
@@ -1052,8 +1028,6 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .worry__list li, .fix, .insta, .ca
 .works { counter-reset: wk; }
 .works .works__grid { counter-reset: none; }
 .work__can { font-size: 15px; font-weight: 700; color: var(--blue); line-height: 1.6; }
-.works__more { margin-top: clamp(48px, 6vw, 88px); }
-.works__more .work__media { background: var(--bg-2); }
 @media (max-width: 899px) { .works__grid { gap: 52px; } .work__industry::before { display: none; } .work__tags { display: none; } }
 
 /* 進め方：5段階 */
@@ -1085,8 +1059,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .worry__list li, .fix, .insta, .ca
 .fold .price-policy { background: var(--bg-2); }
 .fold + .fold { margin-top: 12px; }
 .fit__list .text-link { display: inline; }
-.hero__eyebrow, .hero__campaign, .pick span, .fold > summary { word-break: auto-phrase; }
-.order-slip dd { word-break: keep-all; }
+.hero__eyebrow, .pick span, .fold > summary { word-break: auto-phrase; }
 .offer__btn { margin-top: 0; }
 /* 幅の狭いスマートフォン（359px以下）で、ヘッダーとボタンが画面からはみ出さないように */
 @media (max-width: 359px) {
@@ -1101,3 +1074,47 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .worry__list li, .fix, .insta, .ca
 @media (max-width: 899px) { .faq__grid { grid-template-columns: minmax(0, 1fr); } }
 .qa__a .text-link { display: inline; }
 .faq summary { overflow-wrap: anywhere; }
+
+/* 最初の画面の作品 */
+.hero-works { min-width: 0; margin-bottom: 32px; }
+.js .hero-works { opacity: 0; }
+.is-ready .hero-works { opacity: 1; transition: opacity 0.7s var(--ease) 0.15s; }
+.hero-works__main { display: block; color: inherit; text-decoration: none; }
+.hero-works__screen { position: relative; display: block; }
+.hero-works__pc { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: var(--shadow); }
+.hero-works__sp { position: absolute; right: 14px; bottom: -14px; width: 19%; padding: 4px; border-radius: 16px; background: #1d2333; box-shadow: 0 12px 30px rgba(29, 35, 51, 0.32); }
+.hero-works__sp img { width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 12px; }
+.hero-works__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-height: 44px; padding: 12px 24% 6px 0; font-size: 14px; color: var(--ink-2); }
+.hero-works__name { font-size: 17px; color: var(--ink); }
+.hero-works__go { font-weight: 700; color: var(--accent-text); }
+.hero-works__main:hover .hero-works__go { text-decoration: underline; text-underline-offset: 4px; }
+.hero-works__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.hero-works__thumb { display: block; width: 100%; padding: 0; border: 0; border-radius: 9px; background: none; outline: 1px solid var(--line-strong); overflow: hidden; }
+.hero-works__thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.hero-works__thumb:hover { outline: 2px solid var(--sky-mid); }
+.hero-works__thumb[aria-pressed="true"] { outline: 3px solid var(--blue); }
+.hero-works__thumb:focus-visible { outline: 3px solid var(--sky-mid); outline-offset: 3px; }
+.hero-works__note { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+@media (min-width: 1080px) { .hero-works { grid-area: visual; margin: 0 calc(-1 * clamp(0px, (100vw - 1200px) / 2, 68px)) 0 0; } }
+@media (max-width: 599px) { .hero-works__list { gap: 7px; } .hero-works__sp { width: 21%; right: 8px; border-radius: 12px; padding: 3px; } .hero-works__sp img { border-radius: 9px; } }
+@media (prefers-reduced-motion: reduce) { .js .hero-works { opacity: 1; } }
+
+/* 制作サンプル：残り4点は小さく並べる */
+.works__sub { margin: clamp(56px, 7vw, 96px) 0 20px; font-size: clamp(20px, 2vw, 25px); font-weight: 900; }
+.works__grid--more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+.works__grid--more .work .work__link { display: flex; flex-direction: column; }
+.works__grid--more .work .work__media { width: 100%; padding: 0; background: none; border-radius: 10px; }
+.works__grid--more .work__media > img { box-shadow: var(--shadow-sm); }
+.works__grid--more :is(.work__phone, .work__cat, .work__summary, .work__tags, .work__more) { display: none; }
+.works__grid--more .work__industry::before { display: none; }
+.works__grid--more .work__industry { margin-top: 12px; align-self: flex-start; }
+.works__grid--more .work__body { padding-top: 4px; }
+.works__grid--more .work__title { font-size: clamp(16px, 1.5vw, 19px); }
+.works__grid--more .work__title small { margin-top: 2px; font-size: 13px; }
+@media (min-width: 900px) { .works__grid--more { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+
+/* 節の背景を交互にする */
+.flow { background: var(--bg-2); }
+.faq { background: var(--bg); }
+.about { background: var(--bg-2); }
+.contact { background: var(--bg); }
