@@ -113,7 +113,7 @@
   /* =========================================================
      Works（作品カードは index.html に直接書いています。詳細の中身は data.js）
      ========================================================= */
-  var grid = $('#works'); // 先に見せる4点と、折りたたんだ4点の両方
+  var grid = $('#works'); // 大きな4点と、小さな4点の両方
   var cards = $$('.work', grid);
   var ORDER = cards.map(function (li) { return li.getAttribute('data-id'); });
 
@@ -239,9 +239,7 @@
     document.title = baseTitle;
     if (/^#works\//.test(location.hash)) history.pushState(null, '', '#works');
     var card = current && grid.querySelector('[data-id="' + current.id + '"] .work__link');
-    var fold = card && card.closest('details');
-    if (fold && !fold.open) card = lastFocus; // 折りたたみの中の作品は、開いた元の場所へ戻る
-    (card || document.body).focus({ preventScroll: true });
+    (card || lastFocus || document.body).focus({ preventScroll: true });
     current = null;
   });
 
@@ -608,6 +606,23 @@
     new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; syncSticky(); }).observe($('.hero'));
     new IntersectionObserver(function (en) { contactVisible = en[0].isIntersecting; syncSticky(); }, { rootMargin: '0px 0px -20% 0px' }).observe($('#contact'));
   }
+
+  /* =========================================================
+     最初の画面：下の画像を選ぶと、大きな画面を切り替える
+     ========================================================= */
+  var hw = $('#hero-works');
+  hw.addEventListener('click', function (e) {
+    var b = e.target.closest('.hero-works__thumb');
+    if (!b) return;
+    var id = b.getAttribute('data-id'), name = b.getAttribute('data-name');
+    $$('.hero-works__thumb', hw).forEach(function (t) { t.setAttribute('aria-pressed', String(t === b)); });
+    $('.hero-works__main', hw).href = '#works/' + id;
+    var pc = $('.hero-works__pc', hw), sp = $('.hero-works__sp img', hw);
+    pc.src = WORK_IMG + id + '-cover-1200.webp'; pc.alt = name + 'のPC画面';
+    sp.src = WORK_IMG + id + '-sp-240.webp'; sp.alt = name + 'のスマートフォン画面';
+    $('.hero-works__name', hw).textContent = name;
+    $('.hero-works__kind', hw).textContent = b.getAttribute('data-kind');
+  });
 
   /* =========================================================
      制作サンプル：スマートフォン画面を、スクロールに合わせてわずかに上下させる
