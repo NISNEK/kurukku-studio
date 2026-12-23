@@ -753,6 +753,24 @@
   }
 
   /* =========================================================
+     料金の折りたたみ：高さをなめらかに変えて開閉する（動きを減らす設定では、すぐに開閉）
+     ========================================================= */
+  $$('.pr-fold').forEach(function (d) {
+    var body = $('.pr-fold__body', d), anim = null;
+    if (reduceMotion || !body.animate) return;
+    $('summary', d).addEventListener('click', function (e) {
+      e.preventDefault();
+      var from = d.open ? body.offsetHeight : 0;
+      var closing = d.open && !d.classList.contains('is-closing');
+      if (anim) anim.cancel();
+      d.open = true;
+      d.classList.toggle('is-closing', closing);
+      anim = body.animate({ height: [from + 'px', (closing ? 0 : body.scrollHeight) + 'px'] }, { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      anim.onfinish = function () { if (closing) d.open = false; d.classList.remove('is-closing'); anim = null; };
+    });
+  });
+
+  /* =========================================================
      Start
      ========================================================= */
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
@@ -769,7 +787,7 @@
   // 折りたたみ（追加料金・お支払い・ご契約）へのリンクは、開いてから移動する
   function openFold() {
     var t = /^#(payment|terms|after|extra)$/.test(location.hash) && document.querySelector(location.hash === '#after' ? '#terms' : location.hash);
-    if (t) { t.open = true; t.scrollIntoView({ behavior: 'auto' }); }
+    if (t) { (t.closest('details') || t).open = true; t.scrollIntoView({ behavior: 'auto' }); }
   }
   window.addEventListener('hashchange', openFold);
   document.addEventListener('click', function (e) { if (e.target.closest('a[href="#terms"], a[href="#payment"], a[href="#extra"]')) setTimeout(openFold, 0); });
