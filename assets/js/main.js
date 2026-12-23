@@ -10,7 +10,6 @@
   var SIZE = window.FS_IMG_SIZE || {};
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------- helpers ---------- */
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -110,9 +109,10 @@
   /* =========================================================
      Works（作品カードは index.html に直接書いています。詳細の中身は data.js）
      ========================================================= */
-  var grid = $('#works'); // 大きな4点と、小さな4点の両方
-  var cards = $$('.work', grid);
-  var ORDER = cards.map(function (li) { return li.getAttribute('data-id'); });
+  var grid = $('#works-list'); // 作品の情報の正本（画面には出さない）
+  var reelEl = $('#works');    // 最初の画面の流れる作品
+  // 詳細の「前の作品・次の作品」は、流れている順番に合わせる
+  var ORDER = $$('.reel__item', reelEl).map(function (li) { return li.getAttribute('data-work'); });
 
   function shotSize(f) { return imgSize(f); }
   function isMobileShot(f) { var s = shotSize(f); return s[1] > s[0] * 1.3; }
@@ -235,10 +235,10 @@
     lockScroll(false);
     document.title = baseTitle;
     if (/^#works\//.test(location.hash)) history.pushState(null, '', '#works');
-    var card = current && grid.querySelector('[data-id="' + current.id + '"] .work__link');
-    // 最初の画面や業種の欄から開いたときは、そこへ戻す（離れた一覧へ飛ばさない）
-    var back = lastFocus && lastFocus.closest && lastFocus.closest('#reel, .trades') ? lastFocus : card;
-    (back || lastFocus || document.body).focus({ preventScroll: true });
+    // 開いた場所（流れる作品・業種の例・よくある質問）へ戻す。URL から直接開いたときは、流れる作品へ
+    var item = current && reelEl.querySelector('[data-work="' + current.id + '"] .reel__link');
+    var back = lastFocus && lastFocus !== document.body ? lastFocus : item;
+    (back || document.body).focus({ preventScroll: true });
     current = null;
   });
 
@@ -335,7 +335,7 @@
   /* =========================================================
      Reveal on scroll & scroll spy
      ========================================================= */
-  var revealEls = $$('.reveal, .work');
+  var revealEls = $$('.reveal');
   // 並んだ要素（カード・手順など）は、上から順に少しずつ表示する（4つごとに遅れをリセット）
   revealEls.forEach(function (el) {
     var sibs = $$(':scope > .reveal', el.parentNode);
@@ -722,32 +722,7 @@
 
     measure(); x = -gutter(); paint(); wake();
   }
-  var reelEl = $('#reel');
   if (reelEl && !reduceMotion && window.PointerEvent) startReel(reelEl);
-
-  /* =========================================================
-     制作サンプル：スマートフォン画面を、スクロールに合わせてわずかに上下させる
-     （マウス操作の広い画面のみ。動きを減らす設定では行わない）
-     ========================================================= */
-  var phones = $$('.work__phone');
-  if (phones.length && finePointer && !reduceMotion) {
-    var wideW = window.matchMedia('(min-width: 900px)');
-    var wTick = false;
-    var drift = function () {
-      wTick = false;
-      var vh = window.innerHeight;
-      phones.forEach(function (el) {
-        if (!wideW.matches) { el.style.translate = ''; return; }
-        var r = el.parentNode.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        var k = ((r.top + r.height / 2) - vh / 2) / vh; // 画面中央で 0
-        el.style.translate = '0 ' + (k * 70).toFixed(1) + 'px';
-      });
-    };
-    window.addEventListener('scroll', function () { if (!wTick) { wTick = true; requestAnimationFrame(drift); } }, { passive: true });
-    wideW.addEventListener('change', drift);
-    drift();
-  }
 
   /* =========================================================
      Start
