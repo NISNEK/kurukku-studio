@@ -874,6 +874,101 @@
   });
 
   /* =========================================================
+     業種別のご依頼例：カードを押すと、その行の下に詳しい内容を開く（開くのは1つだけ）
+     ========================================================= */
+  (function () {
+    var btns = $$('.tc__btn');
+    if (!btns.length) return;
+    var headerH = function () { return $('.header').offsetHeight; };
+    function panelOf(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+    function grow(p, from, to, done) {
+      if (p._anim) p._anim.cancel();
+      if (reduceMotion || !p.animate) { if (done) done(); return; }
+      p.classList.add('is-moving');
+      p._anim = p.animate({ height: [from + 'px', to + 'px'] }, { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      p._anim.onfinish = function () { p._anim = null; p.classList.remove('is-moving'); if (done) done(); };
+      p._anim.oncancel = function () { p.classList.remove('is-moving'); };
+    }
+    function shut(b) { b.setAttribute('aria-expanded', 'false'); panelOf(b).classList.remove('is-open'); }
+    function close(b) {
+      var p = panelOf(b);
+      b.setAttribute('aria-expanded', 'false');
+      grow(p, p.offsetHeight, 0, function () { p.classList.remove('is-open'); });
+    }
+    function open(b) {
+      var y = b.getBoundingClientRect().top, from = 0;
+      btns.forEach(function (o) {
+        var p = panelOf(o);
+        if (o === b || !p.classList.contains('is-open')) return;
+        // 同じ行なら、今の高さから続けて入れ替える
+        if (Math.abs(o.getBoundingClientRect().top - y) < 4) from = p.offsetHeight;
+        if (p._anim) p._anim.cancel();
+        shut(o);
+      });
+      var panel = panelOf(b);
+      panel.classList.add('is-open');
+      b.setAttribute('aria-expanded', 'true');
+      // 上の行が閉じても、押したカードの位置は動かさない
+      window.scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
+      var h = panel.offsetHeight, top = panel.getBoundingClientRect().top;
+      grow(panel, from, h);
+      // 開いた内容がほとんど見えないときだけ、カードの下のほうが上に残る位置まで送る
+      if (window.innerHeight - top < Math.min(h, window.innerHeight * 0.6)) {
+        window.scrollBy({ top: top - headerH() - Math.min(120, b.offsetHeight), behavior: reduceMotion ? 'instant' : 'smooth' });
+      }
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { if (b.getAttribute('aria-expanded') === 'true') close(b); else open(b); });
+      $('.tp__close', panelOf(b)).addEventListener('click', function () {
+        close(b);
+        b.focus({ preventScroll: true });
+        var r = b.getBoundingClientRect();
+        if (r.top < headerH()) window.scrollBy({ top: r.top - headerH() - 16, behavior: reduceMotion ? 'instant' : 'smooth' });
+      });
+    });
+    // 「会社サイトの構成例」へのリンクは、料金欄の見本を会社の例に切り替えてから移動する
+    $$('[data-ex-tab]').forEach(function (a) {
+      a.addEventListener('click', function () { var t = document.getElementById('ex-tab-' + a.getAttribute('data-ex-tab')); if (t) t.click(); });
+    });
+  })();
+
+  /* =========================================================
+     制作の流れ：押した段階を強調し、そこまで線を伸ばして説明を入れ替える
+     ========================================================= */
+  (function () {
+    var list = $('.fl');
+    if (!list) return;
+    var steps = $$('.fl__step', list), btns = $$('.fl__btn', list);
+    function select(n) {
+
+      steps.forEach(function (s, i) {
+        s.classList.toggle('is-on', i === n);
+        s.classList.toggle('is-done', i <= n);
+        s.classList.toggle('is-past', i < n);
+        btns[i].setAttribute('aria-expanded', String(i === n));
+      });
+      list.style.setProperty('--n', n + 1);
+      list.toggleAttribute('data-end', n === steps.length - 1);
+
+    }
+    btns.forEach(function (b, n) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-expanded') === 'true') return;
+        select(n);
+        // スマートフォン：上の説明が閉じて、押した段階が画面の上に隠れたら見える位置へ戻す
+        setTimeout(function () {
+          var top = b.getBoundingClientRect().top, h = $('.header').offsetHeight;
+          if (top < h) window.scrollBy({ top: top - h - 12, behavior: reduceMotion ? 'instant' : 'smooth' });
+        }, reduceMotion ? 0 : 460);
+      });
+      b.addEventListener('keydown', function (e) {
+        var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (d && btns[n + d]) { e.preventDefault(); btns[n + d].focus(); btns[n + d].click(); }
+      });
+    });
+  })();
+
+  /* =========================================================
      Start
      ========================================================= */
   requestAnimationFrame(function () { root.classList.add('is-ready'); });
