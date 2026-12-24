@@ -968,17 +968,30 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
 .is-offer-ended .pr-plan__limit.if-ended, .is-offer-ended div.if-ended { display: block; }
 .pr-plan__limit b { margin: 0 2px; font: 700 15px/1 var(--ff-en); }
 .pr-plan__name { margin: 12px 0 18px; font-size: clamp(19px, 1.6vw, 23px); font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; }
-.pr-plan__regular { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
-.pr-plan__regular s { text-decoration-thickness: 1.5px; }
-.pr-plan__regular small { display: block; font-size: 12.5px; }
-.pr-plan__label { margin-top: 16px; font-size: 15px; font-weight: 700; line-height: 1.5; }
-.pr-plan__now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; line-height: 1.1; }
-.pr-plan__now b { font: 600 clamp(58px, 6.2vw, 88px)/1.1 var(--ff-en); letter-spacing: -0.015em; margin-left: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pr-plan__now b span { margin-left: 0.08em; font: 900 0.42em/1 var(--ff-head); letter-spacing: 0; }
-.pr-plan__now small { font-size: 14px; font-weight: 700; color: var(--ink-2); }
-.pr-plan__save { width: fit-content; margin-top: 8px; padding: 5px 14px; border-radius: 8px; background: var(--sky); font-size: 14.5px; font-weight: 700; line-height: 1.6; }
-.pr-plan__save b { margin: 0 3px; font: 700 17px/1 var(--ff-en); }
-.pr-plan__term { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.pr-plan__scope { font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--ink-2); }
+/* 通常価格 → 初回限定価格。取り消し線は数字より薄くして、数字を読めるようにする */
+.pr-cmp { display: grid; justify-items: start; gap: 6px; margin-top: 12px; }
+.pr-cmp p > span { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+.pr-cmp__was { color: var(--ink-2); }
+.pr-cmp__was s { display: block; font: 600 clamp(30px, 2.7vw, 38px)/1.2 var(--ff-en); letter-spacing: -0.01em; text-decoration: line-through 2px; text-decoration-color: color-mix(in srgb, var(--ink-2) 55%, transparent); }
+.pr-cmp__was small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.pr-cmp__arrow { width: 28px; height: 28px; margin: 2px 0 2px 4px; fill: none; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; rotate: 90deg; }
+.pr-cmp__now b { display: block; margin-left: -0.02em; font: 600 clamp(62px, 5.7vw, 80px)/1.08 var(--ff-en); letter-spacing: -0.02em; white-space: nowrap; }
+.pr-cmp__save { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: fit-content; margin-top: 12px; padding: 7px 16px; border-radius: 10px; background: var(--sky); line-height: 1.5; }
+.pr-cmp__save b { font-size: 18px; font-weight: 900; letter-spacing: 0; }
+.pr-cmp__save span { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.pr-plan__term { margin-top: 12px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+.pr-plan__term b { margin: 0 1px; font-weight: 700; }
+.pr-plan__term i { display: inline-block; width: 1px; height: 1em; margin: 0 10px; background: var(--line-strong); vertical-align: -0.12em; }
+@media (min-width: 1100px) {
+  .pr-cmp { grid-template-columns: auto auto auto; justify-content: start; column-gap: 18px; }
+  /* 名前・金額の下端をそろえ、左から右へ読ませる */
+  .pr-cmp__was, .pr-cmp__now { display: grid; grid-row: 1; }
+  .pr-cmp { align-items: end; margin-bottom: 30px; }
+  .pr-cmp__was { position: relative; padding-bottom: 8px; }
+  .pr-cmp__was small { position: absolute; top: 100%; left: 0; margin: 0; white-space: nowrap; }
+  .pr-cmp__arrow { grid-row: 1; margin: 0 0 16px; rotate: 0deg; }
+}
 .pr-plan__text { max-width: 36em; margin-top: 14px; font-size: 15px; line-height: 1.85; color: var(--ink-2); word-break: auto-phrase; }
 .pr-plan__btn { margin-top: 22px; }
 .pr-plan__free { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
@@ -994,7 +1007,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
 }
 @media (max-width: 599px) { .pr-plan__feats { gap: 0 8px; padding-inline: 16px; } .pr-plan__feats li { gap: 7px; font-size: 13.5px; letter-spacing: 0; } .pr-plan__feats .pr-i { width: 22px; height: 22px; } .pr-plan__btn { width: 100%; padding-inline: 10px; gap: 6px; font-size: 14.5px; letter-spacing: 0; white-space: normal; } .pr-plan__free { text-align: center; } }
 @media (max-width: 384px) { .pr-plan__feats { grid-template-columns: minmax(0, 1fr); padding-inline: 24px; } }
-@media (max-width: 359px) { .pr-plan__save { padding-inline: 10px; font-size: 13px; letter-spacing: 0; white-space: nowrap; } .pr-plan__now b { font-size: 50px; } .pr-plan__btn { padding-inline: 4px; font-size: 12.5px; } }
+@media (max-width: 359px) { .pr-cmp__now b { font-size: 54px; } .pr-plan__btn { padding-inline: 4px; font-size: 12.5px; } }
 
 /* 含まれるもの */
 .pr-incl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1013,42 +1026,57 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
 .pr-note .pr-i { margin-top: 1px; color: var(--blue); }
 
 /* 構成例 */
-.pr-exs { display: grid; gap: 20px; }
-.pr-ex { padding: clamp(14px, 1.5vw, 20px); }
-.pr-ex__stage { position: relative; overflow: hidden; padding: 7% 9% 0 7%; border-radius: var(--r-sm); background: #e6dfd0; }
-.pr-ex__stage--corp { background: var(--sky); }
+.pr-exv { padding: clamp(14px, 2vw, 28px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.pr-tabs { position: relative; display: none; grid-template-columns: 1fr 1fr; width: min(100%, 400px); margin: 0 auto clamp(14px, 1.8vw, 24px); padding: 4px; border-radius: 999px; background: var(--sky-2); }
+.js .pr-tabs { display: grid; }
+.pr-tabs::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--navy); translate: calc(var(--tab, 0) * 100%) 0; transition: translate 0.4s var(--ease); }
+[data-theme="dark"] .pr-tabs::before { background: #3a5f8f; }
+.pr-tabs button { position: relative; min-height: 46px; padding: 6px 12px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: 700 15px/1.4 var(--ff-body); cursor: pointer; transition: color 0.25s ease; }
+.pr-tabs button[aria-selected="true"] { color: #fff; }
+.pr-exv__panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+/* 2つの業種を同じ場所に重ね、切り替えても高さが変わらないようにする */
+.js .pr-ex { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }
+.js .pr-ex.is-on { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s; }
+.pr-ex { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.pr-ex__stage { position: relative; z-index: 1; overflow: hidden; padding: 4.5% 11% 5% 4%; border-radius: var(--r); background: #e6dfd0; perspective: 1300px; }
+.pr-ex__stage--corp { background: #cfe3f3; }
+.pr-ex__scene { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 1.5deg)) rotateY(var(--ry, -4deg)); transition: transform 0.7s var(--ease); }
+.js .pr-exv.reveal:not(.is-in) .pr-ex__scene { transform: translateY(34px) rotateX(13deg) rotateY(-10deg); }
+.js .pr-exv.is-in .pr-ex__scene { transition-duration: 0.9s; }
 .pr-browser { overflow: hidden; border-radius: 8px 8px 0 0; background: #fff; box-shadow: 0 14px 34px rgba(29, 35, 51, 0.2); }
 .pr-browser__bar { display: flex; gap: 5px; padding: 8px 10px; background: #eceff3; }
 .pr-browser__bar i { width: 7px; height: 7px; border-radius: 50%; background: #b9c1cd; }
-.pr-browser__view { aspect-ratio: 1.75; overflow: hidden; }
-.pr-browser__view > img { width: 100%; height: auto; }
-.pr-ex__sp { position: absolute; right: 4%; bottom: -5%; width: 20%; overflow: hidden; padding: 3px; border-radius: 13px; background: #14161c; box-shadow: 0 12px 28px rgba(20, 22, 28, 0.34); }
-.pr-ex__sp > * { display: block; width: 100%; height: auto; border-radius: 10px; }
-.pr-ex__cap { margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
-.pr-ex__title { margin-top: 14px; font-size: 18px; font-weight: 900; line-height: 1.4; }
-.pr-ex__who { margin-top: 2px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
-.pr-ex__pages { margin-top: 12px; counter-reset: pg; font-size: 15px; }
-.pr-ex__pages li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-weight: 700; line-height: 1.6; counter-increment: pg; }
-.pr-ex__pages li::before { content: counter(pg); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--sky); color: var(--blue); font: 700 13px/1 var(--ff-en); }
+.pr-browser__bar span { margin-left: 8px; font-size: 11px; line-height: 7px; color: #5c6675; white-space: nowrap; }
+.pr-browser__view, .pr-ex__sp { display: grid; background: #fff; }
+.pr-browser__view > img, .pr-ex__sp > img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.pr-ex__sp { position: absolute; right: -9.5%; bottom: -3%; width: 21%; overflow: hidden; border: 3px solid #14161c; border-radius: clamp(9px, 1.1vw, 16px); box-shadow: 0 12px 28px rgba(20, 22, 28, 0.34); transform: translateZ(44px); }
+.pr-ex__title { font-size: 19px; font-weight: 900; line-height: 1.4; }
+.pr-ex__who { margin-top: 2px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+.pr-ex__lead { margin-top: 6px; font-size: 15px; line-height: 1.75; color: var(--ink-2); word-break: auto-phrase; }
+.pr-ex__info { margin: 16px 0 12px; }
+.pr-ex__pages { display: grid; gap: 4px; }
+.pr-ex__pages button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 7px 14px 7px 12px; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); text-align: left; font: 700 15.5px/1.45 var(--ff-body); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.25s ease, box-shadow 0.25s ease; }
+.pr-ex__pages b { flex: none; width: 1.6em; color: var(--blue); font: 700 15px/1 var(--ff-en); }
+.pr-ex__pages small { display: block; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--ink-2); }
+.js .pr-ex__pages button[aria-pressed="true"] { background: var(--sky); box-shadow: inset 0 0 0 1.5px var(--blue); }
+html:not(.js) .pr-ex__pages button { cursor: default; }
+.pr-ex__foot { margin-top: 16px; }
+.pr-ex__cap { margin-top: 10px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+html:not(.js) [data-ex-zoom] { display: none; }
+@media (hover: hover) { .js .pr-ex__pages button:not([aria-pressed="true"]):hover { background: var(--sky-2); } }
+/* スマートフォン：項目を選ぶ間、画面の見本を上に残す */
+@media (max-width: 899px) { .js .pr-ex__stage { position: sticky; top: calc(var(--header-h) + 8px); } .pr-ex__info { order: -1; margin: 0 0 14px; } .pr-ex__pages { margin-top: 14px; } .pr-ex__foot .btn { width: 100%; } .pr-browser__bar { padding: 5px 8px; } .pr-browser__bar i { width: 6px; height: 6px; } .pr-browser__bar span { font-size: 10px; } }
+@media (min-width: 900px) {
+  .pr-ex { grid-template-columns: minmax(0, 1.62fr) minmax(300px, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(24px, 2.6vw, 40px); }
+  .pr-ex__stage { grid-column: 1; grid-row: 1 / 3; display: grid; align-items: center; padding-block: 6% 7%; }
+  .pr-ex__info { margin: 2px 0 14px; }
+  .pr-ex__pages { grid-column: 2; align-content: start; }
+  .pr-ex__foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px 22px; }
+  .pr-ex__foot .btn { flex: none; }
+  .pr-ex__cap { margin: 0; }
+}
+
 .pr-after { margin-top: 14px; font-size: 14.5px; color: var(--ink-2); }
-@media (min-width: 760px) { .pr-exs { grid-template-columns: 1fr 1fr; } }
-/* 会社のサイトの見本（色はダークモードでも変えない） */
-.mk-corp { display: grid; grid-template-rows: auto 1fr auto; height: 100%; container-type: inline-size; color: #22324f; font-weight: 700; line-height: 1.4; letter-spacing: 0; }
-.mk-corp__nav { display: flex; align-items: center; gap: 3.2cqw; padding: 2.2cqw 4cqw; font-size: 2.3cqw; }
-.mk-corp__nav b { margin-right: auto; font: 700 2.9cqw/1 var(--ff-en); }
-.mk-corp__nav i { padding: 1cqw 2.4cqw; border-radius: 99px; background: #22324f; color: #fff; font-style: normal; }
-.mk-corp__hero { position: relative; overflow: hidden; }
-.mk-corp__hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mk-corp__hero p { position: absolute; left: 5cqw; top: 6cqw; font-size: 5.6cqw; font-weight: 900; line-height: 1.45; }
-.mk-corp__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; padding: 2.6cqw 24cqw 2.6cqw 4cqw; font-size: 2.5cqw; }
-.mk-corp__cards span { display: flex; align-items: center; gap: 1.6cqw; padding: 1.8cqw; border-radius: 1.2cqw; background: #eef4f9; }
-.mk-corp__cards i { width: 4cqw; height: 4cqw; border-radius: 1cqw; background: #2e63a0; }
-.mk-corp-sp { container-type: inline-size; aspect-ratio: 0.462; height: auto; overflow: hidden; background: #fff; color: #22324f; }
-.mk-corp-sp b { display: block; padding: 9cqw 8cqw 7cqw; font: 700 10cqw/1 var(--ff-en); }
-.mk-corp-sp i { display: block; height: 62cqw; background: linear-gradient(transparent 78%, #5f8f7d 78%), linear-gradient(100deg, transparent 46%, #22324f 46% 68%, #2e63a0 68% 92%, transparent 92%), #cfe3f3; }
-.mk-corp-sp em { display: block; padding: 8cqw; font-size: 10.5cqw; font-style: normal; font-weight: 900; line-height: 1.5; }
-.mk-corp-sp u { display: block; height: 5cqw; margin: 0 8cqw 5cqw; border-radius: 3cqw; background: #dbe5ee; }
-.mk-corp-sp s { display: block; height: 18cqw; margin: 8cqw; border-radius: 99px; background: #22324f; }
 
 /* 向いている方・別途見積もり */
 .pr-fit { display: grid; gap: 16px; }
