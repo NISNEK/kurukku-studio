@@ -963,13 +963,23 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary
 /* 料金カード：左に価格、右に特徴 */
 .pr-plan { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
 .pr-plan__price { padding: clamp(24px, 3.4vw, 48px); }
+/* オーダーメイドの説明。価格より先に、何に対する料金かを見せる */
+.pr-made { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: clamp(28px, 3.4vw, 46px) clamp(24px, 3.4vw, 48px); background: #22324f; color: #fff; }
+.pr-made h3 { font-size: clamp(17px, 1.6vw, 22px); font-weight: 700; line-height: 1.5; }
+.pr-made h3 b { display: block; font-size: clamp(25px, 8vw, 50px); font-weight: 900; line-height: 1.25; letter-spacing: -0.03em; white-space: nowrap; }
+.pr-made p { margin-top: 12px; font-size: 15.5px; line-height: 1.8; color: #e3ebf5; word-break: auto-phrase; }
+.pr-made ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.pr-made li { padding-top: 12px; border-top: 2px solid #9ccdf2; line-height: 1.55; }
+.pr-made li b { display: block; font-size: 16px; font-weight: 900; }
+.pr-made li span { display: block; margin-top: 4px; font-size: 13.5px; color: #d3deec; word-break: auto-phrase; }
+@media (min-width: 700px) { .pr-made ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .pr-made { grid-column: 1 / -1; } }
 .pr-plan__limit { width: fit-content; padding: 4px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--tint); font-size: 13px; font-weight: 700; line-height: 1.6; }
 .pr-plan__limit.if-ended { display: none; }
 .is-offer-ended .pr-plan__limit.if-ended, .is-offer-ended div.if-ended { display: block; }
 .pr-plan__limit b { margin: 0 2px; font: 700 15px/1 var(--ff-en); }
-.pr-plan__name { margin: 12px 0 18px; font-size: clamp(19px, 1.6vw, 23px); font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; }
 .pr-plan__scope { font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--ink-2); }
-/* 通常価格 → 初回限定価格。取り消し線は数字より薄くして、数字を読めるようにする */
+/* 通常価格 → 実績制作特別価格。取り消し線は数字より薄くして、数字を読めるようにする */
 .pr-cmp { display: grid; justify-items: start; gap: 6px; margin-top: 12px; }
 .pr-cmp p > span { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
 .pr-cmp__was { color: var(--ink-2); }
