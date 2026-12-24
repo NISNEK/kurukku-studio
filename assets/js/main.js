@@ -555,7 +555,9 @@
   $$('[data-offer]').forEach(function (el) { el.hidden = !offerOn; });
 
   // 金額の書き間違い防止：ページ内の料金表示がすべて同じか確認（開発者ツールに警告）
-  var prices = $$('[data-plan-price]').map(function (el) { return el.textContent.trim(); });
+  var prices = $$('[data-plan-price]').map(function (el) { return el.getAttribute('data-plan-price') || el.textContent.trim(); });
+  // 画面の「¥49,800」と、相談文に使う data-plan-price の「49,800円」が同じ金額かも確かめる
+  $$('[data-plan-price]').forEach(function (el) { if (el.textContent.replace(/\D/g, '') !== (el.getAttribute('data-plan-price') || el.textContent).replace(/\D/g, '')) console.warn('[くるっくstudio] 料金の表示と data-plan-price が違います：', el); });
   if (prices.some(function (p) { return p !== prices[0]; })) console.warn('[くるっくstudio] ページ内の料金表示が一致していません：', prices);
 
   pricing.addEventListener('click', function (e) {
@@ -751,6 +753,107 @@
     window.addEventListener('resize', askDuo);
     syncDuo();
   }
+
+  /* =========================================================
+     構成例：業種のタブと、ページの項目で画面を切り替える
+     ・自動では切り替えない。次の画像は、読み込みが終わってから重ねて入れ替える
+     ・マウスでは項目に乗せたとき、スマートフォンでは押したときに切り替わる
+     ========================================================= */
+  (function () {
+    var wrap = $('#examples');
+    if (!wrap) return;
+    var tabs = $$('[role="tab"]', wrap), panels = $$('.pr-ex', wrap);
+    var DIR = 'assets/img/samples/';
+
+    function file(p, i, sp) { return p.id.slice(3) + '-' + (i + 1) + (sp ? '-sp' : '') + '.webp'; }
+    function pageName(p, i) { return $$('.pr-ex__pages button > span', p)[i].firstChild.textContent; }
+
+    // 画像の入れ替え（クロスフェード）
+    function swap(box, src, alt) {
+      var old = $('img:last-of-type', box), img = old.cloneNode();
+      box.exSrc = src;
+      img.loading = 'eager'; img.src = src; img.alt = alt;
+      function put() {
+        if (box.exSrc !== src) return; // 読み込み中に別の項目が選ばれた
+        $$('img', box).slice(0, -1).forEach(function (m) { m.remove(); });
+        var prev = $('img', box);
+        prev.setAttribute('aria-hidden', 'true');
+        box.appendChild(img);
+        if (reduceMotion || !img.animate) { prev.remove(); return; }
+        img.animate({ opacity: [0, 1], transform: ['translateY(10px)', 'none'] }, { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
+          .onfinish = function () { if (prev.parentNode) prev.remove(); };
+      }
+      if (img.decode) img.decode().then(put, function () {}); else { img.onload = put; }
+    }
+    function select(p, i) {
+      if (p.exPage === i) return;
+      p.exPage = i;
+      $$('.pr-ex__pages button', p).forEach(function (b, j) { b.setAttribute('aria-pressed', String(i === j)); });
+      $('[data-ex-name]', p).textContent = pageName(p, i);
+      swap($('[data-ex-pc]', p), DIR + file(p, i), p.getAttribute('data-ex') + 'の「' + pageName(p, i) + '」ページの制作イメージ');
+      swap($('[data-ex-sp]', p), DIR + file(p, i, true), '');
+    }
+    // 見えている業種の残りの画像だけ、先に読み込んでおく（通信量を抑える設定では行わない）
+    function preload(p) {
+      if (p.exReady || (navigator.connection && navigator.connection.saveData)) return;
+      p.exReady = true;
+      for (var i = 0; i < 5; i++) { new Image().src = DIR + file(p, i); new Image().src = DIR + file(p, i, true); }
+    }
+
+    panels.forEach(function (p) {
+      p.exPage = 0;
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', 'ex-tab-' + p.id.slice(3));
+      $$('.pr-ex__pages button', p).forEach(function (b, i) {
+        var timer = 0;
+        b.addEventListener('click', function () { select(p, i); });
+        // 通り過ぎただけでは切り替えない
+        b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') timer = setTimeout(function () { select(p, i); }, 130); });
+        b.addEventListener('pointerleave', function () { clearTimeout(timer); });
+      });
+      // マウスの位置に合わせて、画面がわずかに傾く
+      var stage = $('.pr-ex__stage', p), scene = $('.pr-ex__scene', p);
+      if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+        stage.addEventListener('pointermove', function (e) {
+          var r = stage.getBoundingClientRect();
+          scene.style.setProperty('--ry', ((e.clientX - r.left) / r.width * 6 - 3).toFixed(2) + 'deg');
+          scene.style.setProperty('--rx', (3 - (e.clientY - r.top) / r.height * 6).toFixed(2) + 'deg');
+        });
+        stage.addEventListener('pointerleave', function () { scene.style.removeProperty('--ry'); scene.style.removeProperty('--rx'); });
+      }
+      var zoom = $('[data-ex-zoom]', p);
+      if (zoom) zoom.addEventListener('click', function () {
+        var idx = [0, 1, 2, 3, 4];
+        openLightbox({
+          title: p.getAttribute('data-ex'), base: DIR,
+          img: idx.map(function (i) { return file(p, i); }),
+          sizes: idx.map(function () { return [1120, 640]; }),
+          alts: idx.map(function (i) { return pageName(p, i) + 'ページの制作イメージ'; }),
+          caps: idx.map(function (i) { return '制作イメージ（架空の会社の見本）｜' + pageName(p, i); })
+        }, p.exPage);
+      });
+    });
+
+    function show(i, focus) {
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      panels.forEach(function (p, j) { p.classList.toggle('is-on', i === j); });
+      wrap.style.setProperty('--tab', i);
+      preload(panels[i]);
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(1 - i, true); }
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); preload($('.pr-ex.is-on', wrap)); }
+      });
+      io.observe(wrap);
+    }
+  })();
 
   /* =========================================================
      料金の折りたたみ：高さをなめらかに変えて開閉する（動きを減らす設定では、すぐに開閉）
