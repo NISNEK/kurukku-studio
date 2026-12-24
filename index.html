@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-4">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-5">
 
   <script type="application/ld+json">
   {
@@ -456,23 +456,26 @@
           </div>
         </header>
 
-        <!-- 料金カード。148,000円は「2027年2月1日から実際に受ける料金」。販売実績がないため、「通常料金」には必ずその日付を添える。
-             金額を変えるときは、割引額（98,200円）も計算し直す -->
+        <!-- 料金カード。148,000円は「2027年2月1日から実際に受ける料金」。販売実績がないため、「通常価格」には必ずその日付を添える。
+             金額を変えるときは、割引額（98,200円）と割引率（98,200÷148,000＝約66%）、data-plan-price も直す -->
         <article class="pr-plan reveal" id="offer" aria-labelledby="offer-title">
           <div class="pr-plan__price">
-            <p class="pr-plan__limit" data-offer>先着3件・残り<b data-campaign-remaining>2</b>件</p>
             <p class="pr-plan__limit if-ended">初回限定プランは受付終了</p>
             <h3 class="pr-plan__name" id="offer-title"><span data-offer>初回限定・実績制作プラン</span><span class="if-ended">ホームページ制作</span></h3>
             <div data-offer>
-              <p class="pr-plan__regular">通常料金：<s>148,000円（税込）</s><small>2027年2月1日からの料金です</small></p>
-              <p class="pr-plan__label">初回限定価格</p>
-              <p class="pr-plan__now"><b data-plan-price>49,800<span>円</span></b><small>（税込）</small></p>
-              <p class="pr-plan__save">通常料金より<b>98,200円</b>お得</p>
-              <p class="pr-plan__term">募集期間：2027年1月31日まで</p>
+              <p class="pr-plan__scope">最大5ページ・税込</p>
+              <div class="pr-cmp">
+                <p class="pr-cmp__was"><span>通常価格</span><s>¥148,000</s><small>2027年2月1日からの価格です</small></p>
+                <svg class="pr-cmp__arrow" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8"/></svg>
+                <p class="pr-cmp__now"><span>初回限定価格</span><b data-plan-price="49,800円">¥49,800</b></p>
+              </div>
+              <p class="pr-cmp__save"><b>98,200円お得</b><span>約66%OFF</span></p>
+              <p class="pr-plan__term">先着3件・残り<b data-campaign-remaining>2</b>件<i aria-hidden="true"></i>2027年1月31日まで</p>
               <p class="pr-plan__text">くるっくstudioの制作実績を増やすため、完成したサイトの実績掲載にご協力いただけるお客様を対象に、特別価格で制作します。</p>
             </div>
             <div class="if-ended">
-              <p class="pr-plan__now"><b>148,000<span>円</span></b><small>（税込）</small></p>
+              <p class="pr-plan__scope">最大5ページ・税込</p>
+              <p class="pr-cmp__now"><b>¥148,000</b></p>
               <p class="pr-plan__text">初回限定プランの募集は終了しました。最大5ページのホームページは、この料金で制作します。</p>
             </div>
             <a class="btn btn--primary btn--lg pr-plan__btn" href="#contact" data-consult-offer><span data-offer>このプランについて無料で相談する</span><span class="if-ended">無料で相談する</span><span class="btn__arrow" aria-hidden="true">→</span></a>
@@ -489,35 +492,49 @@
 
         <div class="pr-block">
           <h3 class="pr-title reveal">最大5ページの構成例</h3>
-          <ul class="pr-exs">
-            <li class="pr-card pr-ex reveal">
-              <div class="pr-ex__stage pr-ex__stage--shop" aria-hidden="true">
-                <div class="pr-browser"><div class="pr-browser__bar"><i></i><i></i><i></i></div><div class="pr-browser__view"><img src="assets/img/works/harunoki-cover-800.webp" srcset="assets/img/works/harunoki-cover-800.webp 800w, assets/img/works/harunoki-cover-1600.webp 1600w" sizes="(min-width: 900px) 500px, 90vw" width="1600" height="1000" alt="" loading="lazy" decoding="async"></div></div>
-                <div class="pr-ex__sp"><img src="assets/img/works/harunoki-sp-240.webp" width="240" height="519" alt="" loading="lazy" decoding="async"></div>
+          <!-- 構成例。業種のタブとページの項目を選ぶと、画面の画像が切り替わる（main.js「構成例」）。
+               画像は assets/img/samples/<業種>-<番号>.webp（スマホは -sp）。会社の見本の元は docs/構成例の見本/ -->
+          <div class="pr-exv reveal" id="examples">
+            <div class="pr-tabs" role="tablist" aria-label="業種を選ぶ"><button type="button" role="tab" id="ex-tab-shop" aria-controls="ex-shop" aria-selected="true">お店・サロン</button><button type="button" role="tab" id="ex-tab-corp" aria-controls="ex-corp" aria-selected="false" tabindex="-1">会社・事業</button></div>
+            <div class="pr-exv__panels">
+            <div class="pr-ex is-on" id="ex-shop" data-ex="お店・サロン">
+              <div class="pr-ex__stage pr-ex__stage--shop">
+                <div class="pr-ex__scene">
+                  <div class="pr-browser"><div class="pr-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span data-ex-name>トップ</span></div><div class="pr-browser__view" data-ex-pc><img src="assets/img/samples/shop-1.webp" width="1120" height="640" alt="お店・サロンのトップページの制作イメージ" loading="lazy" decoding="async"></div></div>
+                  <div class="pr-ex__sp" data-ex-sp><img src="assets/img/samples/shop-1-sp.webp" width="360" height="779" alt="" loading="lazy" decoding="async"></div>
+                </div>
               </div>
-              <p class="pr-ex__cap">制作イメージ：自主制作のサンプル「ハルノキ」（架空のカフェ）</p>
-              <h4 class="pr-ex__title">お店・サロンの場合</h4>
-              <p class="pr-ex__who">対象：カフェ・美容室・飲食店など</p>
-              <ol class="pr-ex__pages"><li>トップ</li><li>メニュー・料金</li><li>お店・スタッフ紹介</li><li>営業時間・アクセス</li><li>お問い合わせ</li></ol>
-            </li>
-            <li class="pr-card pr-ex reveal">
-              <div class="pr-ex__stage pr-ex__stage--corp" aria-hidden="true">
-                <div class="pr-browser"><div class="pr-browser__bar"><i></i><i></i><i></i></div><div class="pr-browser__view"><div class="mk-corp">
-                    <div class="mk-corp__nav"><b>SAMPLE COMPANY</b><span>サービス</span><span>実績</span><span>会社概要</span><i>お問い合わせ</i></div>
-                    <div class="mk-corp__hero">
-                      <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMax slice"><rect width="320" height="130" fill="#cfe3f3"/><circle cx="262" cy="34" r="15" fill="#fff" opacity=".85"/><path d="M0 96C50 74 92 88 140 78s110-22 180 2v50H0z" fill="#9dbfdb"/><path d="M168 130V52l46-16v94z" fill="#22324f"/><path d="M214 36l52 20v74h-52z" fill="#2e63a0"/><path d="M178 62l26-8M178 76l26-7M178 90l26-6M178 104l26-5M224 56l32 11M224 72l32 9M224 88l32 7M224 104l32 5" stroke="#d6ecfb" stroke-width="4"/><path d="M0 118c70-10 210-10 320 0v12H0z" fill="#5f8f7d"/></svg>
-                      <p>確かな仕事を、<br>わかりやすく。</p>
-                    </div>
-                    <div class="mk-corp__cards"><span><i></i>設計</span><span><i></i>施工</span><span><i></i>点検</span></div>
-                  </div></div></div>
-                <div class="pr-ex__sp"><span class="mk-corp-sp"><b>SAMPLE</b><i></i><em>確かな仕事を、<br>わかりやすく。</em><u></u><u></u><s></s></span></div>
+              <div class="pr-ex__info">
+                <h4 class="pr-ex__title">お店・サロンの場合</h4>
+                <p class="pr-ex__who">対象：カフェ・美容室・飲食店など</p>
+                <p class="pr-ex__lead">お店の雰囲気とメニュー・料金を伝えて、来店やお問い合わせにつなげる構成です。</p>
               </div>
-              <p class="pr-ex__cap">制作イメージ：架空の会社を想定した見本</p>
-              <h4 class="pr-ex__title">会社・事業の場合</h4>
-              <p class="pr-ex__who">対象：企業・個人事業・サービス業など</p>
-              <ol class="pr-ex__pages"><li>トップ</li><li>サービス・事業内容</li><li>実績・事例</li><li>会社概要・プロフィール</li><li>お問い合わせ</li></ol>
-            </li>
-          </ul>
+              <ol class="pr-ex__pages"><li><button type="button" aria-pressed="true"><b aria-hidden="true">01</b><span>トップ<small>お店の雰囲気と、いちばん伝えたいこと</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">02</b><span>メニュー・料金<small>写真・名前・価格を見やすい一覧に</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">03</b><span>お店・スタッフ紹介<small>こだわりや、どんな人がいるお店か</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">04</b><span>営業時間・アクセス<small>営業時間と定休日、地図や行き方</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">05</b><span>お問い合わせ<small>電話番号と、基本のお問い合わせフォーム</small></span></button></li></ol>
+              <div class="pr-ex__foot">
+                <a class="btn btn--ghost" href="#works/harunoki">制作イメージを見る<span class="btn__arrow" aria-hidden="true">→</span></a>
+                <p class="pr-ex__cap">制作イメージ：自主制作のサンプル「ハルノキ」（架空のカフェ）。予約や絞り込みなどの機能は、別途お見積もりです。</p>
+              </div>
+            </div>
+            <div class="pr-ex" id="ex-corp" data-ex="会社・事業">
+              <div class="pr-ex__stage pr-ex__stage--corp">
+                <div class="pr-ex__scene">
+                  <div class="pr-browser"><div class="pr-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span data-ex-name>トップ</span></div><div class="pr-browser__view" data-ex-pc><img src="assets/img/samples/corp-1.webp" width="1120" height="640" alt="会社・事業のトップページの制作イメージ" loading="lazy" decoding="async"></div></div>
+                  <div class="pr-ex__sp" data-ex-sp><img src="assets/img/samples/corp-1-sp.webp" width="360" height="779" alt="" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+              <div class="pr-ex__info">
+                <h4 class="pr-ex__title">会社・事業の場合</h4>
+                <p class="pr-ex__who">対象：企業・個人事業・サービス業など</p>
+                <p class="pr-ex__lead">サービスの内容と実績を伝えて、安心して問い合わせてもらうための構成です。</p>
+              </div>
+              <ol class="pr-ex__pages"><li><button type="button" aria-pressed="true"><b aria-hidden="true">01</b><span>トップ<small>何をしている会社かを、ひと目で</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">02</b><span>サービス・事業内容<small>対応できることと、仕事の進め方</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">03</b><span>実績・事例<small>これまでの仕事を、写真と説明で</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">04</b><span>会社概要・プロフィール<small>所在地や代表者など、信頼につながる情報</small></span></button></li><li><button type="button" aria-pressed="false"><b aria-hidden="true">05</b><span>お問い合わせ<small>電話番号と、基本のお問い合わせフォーム</small></span></button></li></ol>
+              <div class="pr-ex__foot">
+                <button class="btn btn--ghost" type="button" data-ex-zoom>制作イメージを見る<span class="btn__arrow" aria-hidden="true">→</span></button>
+                <p class="pr-ex__cap">制作イメージ：架空の会社を想定した見本です。</p>
+              </div>
+            </div>
+            </div>
+          </div>
           <p class="pr-after">ページの内容は、ご希望をうかがいながら決めます。</p>
         </div>
 
@@ -944,7 +961,7 @@
 
   <noscript><p class="noscript">作品の詳細表示・お問い合わせフォームを使うには JavaScript を有効にしてください。料金・制作サンプルの一覧・連絡先は、このままご覧いただけます。</p></noscript>
 
-  <script src="assets/js/data.js?v=20261224-4" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="assets/js/main.js?v=20261224-4" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/data.js?v=20261224-5" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/main.js?v=20261224-5" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
