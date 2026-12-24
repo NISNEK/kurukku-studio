@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-7">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-8">
 
   <script type="application/ld+json">
   {
@@ -629,42 +629,150 @@
           <h2 class="sec-head__title" id="industries-title">業種別のご依頼例</h2>
           <p class="sec-head__lead">業種ごとに想定した例で、実際の制作実績ではありません。注文や見積もりの専用フォーム、予約サービスの設定は個別見積もりです。ここにない業種のご相談もお受けしています。</p>
         </header>
-        <ul class="trades">
-          <li class="trade trade--wide reveal">
-            <h3 class="trade__name">カフェ・飲食店</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>メニューや営業時間が投稿に埋もれて、探してもらいにくい</dd></div><div><dt>制作する内容の例</dt><dd>メニューと料金、営業時間、席や駐車場の情報を載せたホームページ</dd></div></dl><a class="trade__work" href="#works/harunoki"><img src="assets/img/works/harunoki-cover-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><span>サンプル：ハルノキ<span aria-hidden="true"> →</span></span></a>
+        <ul class="tcs">
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 0"><button class="tc__btn" type="button" id="trade-cafe" aria-expanded="false" aria-controls="trade-cafe-panel"><img src="assets/img/trades/cafe-480.webp" srcset="assets/img/trades/cafe-480.webp 480w, assets/img/trades/cafe-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">カフェ・飲食店</span><span class="tc__s">メニューも営業時間も、すぐ見つかる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-cafe-panel" role="region" aria-labelledby="trade-cafe"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>メニューや営業時間が投稿に埋もれて、探してもらいにくい</li><li>席数や駐車場、支払い方法を何度も聞かれる</li><li>初めての方に、店内の雰囲気が伝わりにくい</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">メニューと料金、営業時間、席や駐車場の情報を載せたホームページ</p><ul class="tp__sol"><li>メニューを写真と値段つきの一覧にして、来店前に選べるように</li><li>営業時間・定休日・地図を、いつも同じ場所に</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>メニュー</span><span>お店について</span><span>アクセス</span></div><div class="mk__hero"><img src="assets/img/trades/cafe-480.webp" srcset="assets/img/trades/cafe-480.webp 480w, assets/img/trades/cafe-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>朝の一杯から、ゆっくりと。</p></div><dl class="mk__info"><div><dt>営業時間</dt><dd>8:00–18:00</dd></div><div><dt>定休日</dt><dd>水曜日</dd></div><div><dt>駐車場</dt><dd>5台</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>お店の雰囲気と、今日の営業時間</span></li><li><b>メニュー</b><span>写真・名前・値段の一覧</span></li><li><b>お店について</b><span>席やこだわりの紹介</span></li><li><b>アクセス</b><span>地図・駐車場・行き方</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><a class="tp__link" href="#works/harunoki"><small>制作サンプル</small>ハルノキ（カフェ）<span aria-hidden="true"> →</span></a><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade reveal">
-            <h3 class="trade__name">仕出し・お弁当</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>用途、人数、予算、配達先を、電話で一から聞いている</dd></div><div><dt>制作する内容の例</dt><dd>予算別の料理の紹介と、日時・個数・配達先を送れる注文フォーム</dd></div></dl>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 1"><button class="tc__btn" type="button" id="trade-bento" aria-expanded="false" aria-controls="trade-bento-panel"><img src="assets/img/trades/bento-480.webp" srcset="assets/img/trades/bento-480.webp 480w, assets/img/trades/bento-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">仕出し・お弁当</span><span class="tc__s">予算と用途から、料理を選べる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-bento-panel" role="region" aria-labelledby="trade-bento"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>用途、人数、予算、配達先を、電話で一から聞いている</li><li>料理の内容を、電話口で説明しきれない</li><li>配達できる地域や締切を、毎回答えている</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">予算別の料理の紹介と、日時・個数・配達先を送れる注文フォーム</p><ul class="tp__sol"><li>法事・会議・お祝いなど、用途ごとに料理を選べるように</li><li>注文の締切と配達地域を、先に確認してもらえるように</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>お料理</span><span>配達・締切</span><span>ご注文</span></div><div class="mk__hero"><img src="assets/img/trades/bento-480.webp" srcset="assets/img/trades/bento-480.webp 480w, assets/img/trades/bento-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>集まる日の、お料理を。</p></div><dl class="mk__info"><div><dt>ご予算</dt><dd>1,500円から</dd></div><div><dt>ご注文</dt><dd>3日前まで</dd></div><div><dt>配達</dt><dd>市内全域</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>用途から料理を探せる入口</span></li><li><b>お料理</b><span>予算別の写真と内容</span></li><li><b>配達・締切</b><span>地域、最低個数、締切</span></li><li><b>ご注文</b><span>日時・個数・配達先を送るフォーム</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><p class="tp__note">注文フォームは個別見積もりです。</p><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade reveal">
-            <h3 class="trade__name">ケーキ・焼き菓子</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>イラストケーキの希望は電話、絵の見本はLINEと、別々に届く</dd></div><div><dt>制作する内容の例</dt><dd>サイズと料金の一覧と、希望日・文字・絵の見本をまとめて送れるフォーム</dd></div></dl>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 2"><button class="tc__btn" type="button" id="trade-cake" aria-expanded="false" aria-controls="trade-cake-panel"><img src="assets/img/trades/cake-480.webp" srcset="assets/img/trades/cake-480.webp 480w, assets/img/trades/cake-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">ケーキ・焼き菓子</span><span class="tc__s">サイズも料金も、写真で伝わる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-cake-panel" role="region" aria-labelledby="trade-cake"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>イラストケーキの希望は電話、絵の見本はLINEと、別々に届く</li><li>サイズごとの人数や料金を、毎回説明している</li><li>季節の商品や売り切れが、伝わりにくい</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">サイズと料金の一覧と、希望日・文字・絵の見本をまとめて送れるフォーム</p><ul class="tp__sol"><li>号数と人数の目安を並べて、迷わず選べるように</li><li>アレルギーや受け取り方法を、注文前に確認できるように</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>ケーキ・焼き菓子</span><span>オーダーケーキ</span><span>ご予約</span></div><div class="mk__hero"><img src="assets/img/trades/cake-480.webp" srcset="assets/img/trades/cake-480.webp 480w, assets/img/trades/cake-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>今日のおやつを、選びに。</p></div><dl class="mk__info"><div><dt>5号</dt><dd>4〜6名</dd></div><div><dt>ご予約</dt><dd>5日前まで</dd></div><div><dt>お受け取り</dt><dd>店頭</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>季節のケーキとお知らせ</span></li><li><b>ケーキ・焼き菓子</b><span>写真・値段・アレルギー</span></li><li><b>オーダーケーキ</b><span>サイズ、料金、作例</span></li><li><b>ご予約</b><span>希望日・文字・見本を送るフォーム</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><p class="tp__note">オーダー用のフォームは個別見積もりです。</p><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade trade--wide reveal">
-            <h3 class="trade__name">美容室・サロン</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>予約サイトだけでは、お店の雰囲気やスタッフのことを伝えきれない</dd></div><div><dt>制作する内容の例</dt><dd>料金とスタッフの紹介を載せたホームページ。予約は今お使いの予約サイトへリンク</dd></div></dl><a class="trade__work" href="#works/lueur"><img src="assets/img/works/lueur-cover-800.webp" width="800" height="500" alt="" loading="lazy" decoding="async"><span>サンプル：Maison Lueur<span aria-hidden="true"> →</span></span></a>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 0"><button class="tc__btn" type="button" id="trade-salon" aria-expanded="false" aria-controls="trade-salon-panel"><img src="assets/img/trades/salon-480.webp" srcset="assets/img/trades/salon-480.webp 480w, assets/img/trades/salon-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">美容室・サロン</span><span class="tc__s">お店の雰囲気と、担当する人が分かる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-salon-panel" role="region" aria-labelledby="trade-salon"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>予約サイトだけでは、お店の雰囲気やスタッフのことを伝えきれない</li><li>料金の見方が分かりにくく、問い合わせが来る</li><li>初めての方が、どのメニューを選べばよいか迷う</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">料金とスタッフの紹介を載せたホームページ。予約は今お使いの予約サイトへリンク</p><ul class="tp__sol"><li>スタッフの得意なことや人柄を、写真と文章でゆっくり紹介</li><li>「初めての方へ」で、来店から仕上げまでの流れを案内</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>メニュー・料金</span><span>スタッフ</span><span>初めての方へ</span></div><div class="mk__hero"><img src="assets/img/trades/salon-480.webp" srcset="assets/img/trades/salon-480.webp 480w, assets/img/trades/salon-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>いつもの私に、少しの変化を。</p></div><dl class="mk__info"><div><dt>カット</dt><dd>5,500円</dd></div><div><dt>営業時間</dt><dd>9:30–18:30</dd></div><div><dt>ご予約</dt><dd>予約サイトへ</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>お店の雰囲気と予約の入口</span></li><li><b>メニュー・料金</b><span>施術と値段の一覧</span></li><li><b>スタッフ</b><span>得意なことと人柄</span></li><li><b>初めての方へ</b><span>当日の流れとアクセス</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><a class="tp__link" href="#works/lueur"><small>制作サンプル</small>Maison Lueur（美容室）<span aria-hidden="true"> →</span></a><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade reveal">
-            <h3 class="trade__name">花屋</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>予算に対してどのくらいの大きさになるか、毎回説明している</dd></div><div><dt>制作する内容の例</dt><dd>予算別の作例と、注文の締切・受け取り方法の案内</dd></div></dl>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 1"><button class="tc__btn" type="button" id="trade-flower" aria-expanded="false" aria-controls="trade-flower-panel"><img src="assets/img/trades/flower-480.webp" srcset="assets/img/trades/flower-480.webp 480w, assets/img/trades/flower-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">花屋</span><span class="tc__s">予算ごとの大きさが、見て分かる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-flower-panel" role="region" aria-labelledby="trade-flower"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>予算に対してどのくらいの大きさになるか、毎回説明している</li><li>用途や色の希望を、うまく聞き取れないことがある</li><li>受け取りや配達の条件が、伝わりにくい</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">予算別の作例と、注文の締切・受け取り方法の案内</p><ul class="tp__sol"><li>誕生日・お祝い・お供えなど、用途ごとに作例を見られるように</li><li>注文の前に決めておくことを、先に知らせる</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>花束・アレンジ</span><span>ご注文方法</span><span>アクセス</span></div><div class="mk__hero"><img src="assets/img/trades/flower-480.webp" srcset="assets/img/trades/flower-480.webp 480w, assets/img/trades/flower-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>贈る気持ちを、花束に。</p></div><dl class="mk__info"><div><dt>花束</dt><dd>3,000円から</dd></div><div><dt>ご注文</dt><dd>前日まで</dd></div><div><dt>お受け取り</dt><dd>店頭・配達</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>季節の花とお知らせ</span></li><li><b>花束・アレンジ</b><span>予算別の作例</span></li><li><b>ご注文方法</b><span>締切、受け取り、配達</span></li><li><b>アクセス</b><span>営業時間と駐車場</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade reveal">
-            <h3 class="trade__name">整体・接骨院</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>施術中は電話に出られず、予約や質問を受けられない</dd></div><div><dt>制作する内容の例</dt><dd>施術内容と料金、初めての方への案内と、予約サービスの設定</dd></div></dl>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 2"><button class="tc__btn" type="button" id="trade-care" aria-expanded="false" aria-controls="trade-care-panel"><img src="assets/img/trades/care-480.webp" srcset="assets/img/trades/care-480.webp 480w, assets/img/trades/care-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">整体・接骨院</span><span class="tc__s">初めてでも、当日の流れが分かる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-care-panel" role="region" aria-labelledby="trade-care"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>施術中は電話に出られず、予約や質問を受けられない</li><li>初めての方が、何をするのか分からず不安に感じる</li><li>保険や料金について、同じ質問が多い</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">施術内容と料金、初めての方への案内と、予約サービスの設定</p><ul class="tp__sol"><li>受付から施術までの流れと、服装・持ち物を先に案内</li><li>電話に出られない時間も、空いている日を選んでもらえるように</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>施術・料金</span><span>初めての方へ</span><span>院の紹介</span></div><div class="mk__hero"><img src="assets/img/trades/care-480.webp" srcset="assets/img/trades/care-480.webp 480w, assets/img/trades/care-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>からだの相談を、気軽に。</p></div><dl class="mk__info"><div><dt>初回の目安</dt><dd>60分</dd></div><div><dt>受付</dt><dd>9:00–19:00</dd></div><div><dt>休診日</dt><dd>日曜・祝日</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>診療日と予約の入口</span></li><li><b>施術・料金</b><span>内容と費用の一覧</span></li><li><b>初めての方へ</b><span>当日の流れと持ち物</span></li><li><b>院の紹介</b><span>施術者とアクセス</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><p class="tp__note">予約サービスの設定は個別見積もりです。</p><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade reveal">
-            <h3 class="trade__name">ハンドメイド・工房</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>オーダーの仕様と納期を、DMで何度もやり取りしている</dd></div><div><dt>制作する内容の例</dt><dd>作例と価格の決まり方、必要な項目を送れるオーダーフォーム</dd></div></dl>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 0"><button class="tc__btn" type="button" id="trade-craft" aria-expanded="false" aria-controls="trade-craft-panel"><img src="assets/img/trades/craft-480.webp" srcset="assets/img/trades/craft-480.webp 480w, assets/img/trades/craft-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">ハンドメイド・工房</span><span class="tc__s">作品の魅力と、頼み方が伝わる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-craft-panel" role="region" aria-labelledby="trade-craft"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>オーダーの仕様と納期を、DMで何度もやり取りしている</li><li>価格の理由や、素材のよさが伝わりにくい</li><li>過去の作品が投稿の中に流れてしまう</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">作例と価格の決まり方、必要な項目を送れるオーダーフォーム</p><ul class="tp__sol"><li>作品を種類ごとに整理して、いつでも見返せるように</li><li>素材や作り方の紹介で、手仕事の価値を伝える</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>作品</span><span>オーダーについて</span><span>ご相談</span></div><div class="mk__hero"><img src="assets/img/trades/craft-480.webp" srcset="assets/img/trades/craft-480.webp 480w, assets/img/trades/craft-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>手でつくる、ひとつだけ。</p></div><dl class="mk__info"><div><dt>納期の目安</dt><dd>約1か月</dd></div><div><dt>素材</dt><dd>国産の木</dd></div><div><dt>ご相談</dt><dd>フォームから</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>代表作と工房の雰囲気</span></li><li><b>作品</b><span>種類ごとの写真</span></li><li><b>オーダーについて</b><span>価格の決まり方と納期</span></li><li><b>ご相談</b><span>仕様を送るフォーム</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><p class="tp__note">オーダー用のフォームは個別見積もりです。</p><a class="tp__link" href="#works/tekoba"><small>近い分野の制作サンプル</small>TEKOBA DIY（ものづくりのWebサービス）<span aria-hidden="true"> →</span></a><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade reveal">
-            <h3 class="trade__name">自動車の整備・板金</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>車種や傷の様子が、電話だけでは分かりにくい</dd></div><div><dt>制作する内容の例</dt><dd>対応できる作業の案内と、写真を送れる見積もり依頼フォーム</dd></div></dl>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 1"><button class="tc__btn" type="button" id="trade-car" aria-expanded="false" aria-controls="trade-car-panel"><img src="assets/img/trades/car-480.webp" srcset="assets/img/trades/car-480.webp 480w, assets/img/trades/car-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">自動車の整備・板金</span><span class="tc__s">頼める作業と、相談の仕方が分かる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-car-panel" role="region" aria-labelledby="trade-car"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>車種や傷の様子が、電話だけでは分かりにくい</li><li>どんな作業を頼めるのか、知られていない</li><li>費用や日数の目安を、先に知りたいと言われる</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">対応できる作業の案内と、写真を送れる見積もり依頼フォーム</p><ul class="tp__sol"><li>車検・整備・板金など、作業ごとに内容を分けて紹介</li><li>預かりから引き渡しまでの流れと、代車の有無を案内</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>作業・費用</span><span>修理の流れ</span><span>見積もり依頼</span></div><div class="mk__hero"><img src="assets/img/trades/car-480.webp" srcset="assets/img/trades/car-480.webp 480w, assets/img/trades/car-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>いつもの車を、長く安全に。</p></div><dl class="mk__info"><div><dt>対応</dt><dd>車検・板金・整備</dd></div><div><dt>代車</dt><dd>あり</dd></div><div><dt>受付</dt><dd>平日・土曜</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>できる作業と連絡先</span></li><li><b>作業・費用</b><span>内容と目安</span></li><li><b>修理の流れ</b><span>預かりから引き渡しまで</span></li><li><b>見積もり依頼</b><span>車種と写真を送るフォーム</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><p class="tp__note">写真を送れる見積もり依頼フォームは個別見積もりです。</p><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
-          <li class="trade trade--wide reveal">
-            <h3 class="trade__name">会社・工務店・教室</h3>
-            <dl class="trade__dl"><div><dt>課題の例</dt><dd>事業内容や施工事例、コースの違いを、見てもらえる場所がない</dd></div><div><dt>制作する内容の例</dt><dd>事業内容、事例、料金、会社概要を載せたホームページ</dd></div></dl>
+          <li class="tc">
+            <h3 class="tc__h reveal" style="--i: 2"><button class="tc__btn" type="button" id="trade-company" aria-expanded="false" aria-controls="trade-company-panel"><img src="assets/img/trades/company-480.webp" srcset="assets/img/trades/company-480.webp 480w, assets/img/trades/company-960.webp 960w" sizes="(min-width: 760px) 32vw, 48vw" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="tc__text"><span class="tc__name">会社・工務店・教室</span><span class="tc__s">仕事の内容を、安心して見てもらえる</span></span><span class="tc__icon" aria-hidden="true"></span></button></h3>
+            <div class="tp" id="trade-company-panel" role="region" aria-labelledby="trade-company"><div class="tp__in">
+              <div class="tp__text">
+                <h4>よくある悩み</h4><ul class="tp__pain"><li>事業内容や施工事例、コースの違いを、見てもらえる場所がない</li><li>名刺を渡したあと、会社のことを調べてもらえない</li><li>問い合わせの前に、費用の目安を知りたいと言われる</li></ul>
+                <h4>ホームページで解決できること</h4><p class="tp__make">事業内容、事例、料金、会社概要を載せたホームページ</p><ul class="tp__sol"><li>事例を写真と説明で並べて、仕事の進め方まで伝える</li><li>代表者や所在地を載せて、問い合わせ前の不安を減らす</li></ul>
+              </div>
+              <div class="tp__site">
+                <h4>制作するページのイメージ</h4>
+                <div class="mk" aria-hidden="true"><div class="mk__bar"><i></i><i></i><i></i></div><div class="mk__nav"><b>あなたのお店</b><span>事業・コース</span><span>事例</span><span>会社概要</span></div><div class="mk__hero"><img src="assets/img/trades/company-480.webp" srcset="assets/img/trades/company-480.webp 480w, assets/img/trades/company-960.webp 960w" sizes="(min-width: 900px) 40vw, 90vw" width="480" height="360" alt="" loading="lazy" decoding="async"><p>暮らしに合わせて、つくる。</p></div><dl class="mk__info"><div><dt>対応</dt><dd>新築・改修</dd></div><div><dt>地域</dt><dd>市内と近隣</dd></div><div><dt>ご相談</dt><dd>無料</dd></div></dl></div>
+                <ol class="tp__pages"><li><b>トップ</b><span>何をしている会社か</span></li><li><b>事業・コース</b><span>内容と費用の目安</span></li><li><b>事例</b><span>写真と進め方</span></li><li><b>会社概要</b><span>所在地・代表者・連絡先</span></li></ol>
+                <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
+              </div>
+              <div class="tp__foot"><a class="tp__link" href="#examples" data-ex-tab="corp"><small>ページの見本</small>会社サイトの構成例<span aria-hidden="true"> →</span></a><button class="tp__close" type="button">閉じる</button></div>
+            </div></div>
           </li>
         </ul>
       </div>
@@ -677,31 +785,41 @@
           <h2 class="sec-head__title" id="flow-title">制作の流れ</h2>
           <p class="sec-head__lead">お問い合わせからお見積もりまでは無料です。ご契約後、写真や文章などの素材がそろってから公開まで、<span class="nowrap">2〜4週間程度</span>が目安です。</p>
         </header>
-        <ol class="flow-list">
-          <li class="flow-step reveal">
-            <span class="flow-step__no">1</span>
-            <h3 class="flow-step__title">お問い合わせ</h3>
-            <p>フォーム、メール、Threadsのいずれかでご連絡ください。つくりたい内容が決まっていない段階でもかまいません。</p>
+        <ol class="fl reveal" style="--n: 1">
+          <li class="fl__step is-on is-done">
+            <h3 class="fl__h"><button class="fl__btn" type="button" id="flow-1" aria-expanded="true" aria-controls="flow-1-panel"><span class="fl__no">01</span><span class="fl__name">お問い合わせ</span></button></h3>
+            <div class="fl__panel" id="flow-1-panel" role="region" aria-labelledby="flow-1"><div class="fl__in">
+              <div class="fl__main"><svg class="pr-i" width="24" height="24" aria-hidden="true"><use href="#i-mail"/></svg><div><p class="fl__title" aria-hidden="true">お問い合わせ</p><p>フォーム、メール、Threadsのいずれかでご連絡ください。つくりたい内容が決まっていない段階でもかまいません。</p></div></div>
+              <dl class="fl__dl"><div><dt>費用</dt><dd>無料</dd></div><div><dt>お知らせいただくこと</dt><dd>ご希望や困っていることを、分かる範囲で</dd></div><div><dt>あると助かるもの</dt><dd>参考にしたいサイト、ロゴ、写真、メニュー表など</dd></div></dl>
+            </div></div>
           </li>
-          <li class="flow-step reveal">
-            <span class="flow-step__no">2</span>
-            <h3 class="flow-step__title">ご提案・お見積もり</h3>
-            <p>ご希望をうかがい、ページの構成と費用をご提案します。公開後にかかる費用もお伝えします。</p>
+          <li class="fl__step">
+            <h3 class="fl__h"><button class="fl__btn" type="button" id="flow-2" aria-expanded="false" aria-controls="flow-2-panel"><span class="fl__no">02</span><span class="fl__name">ご提案・お見積もり</span></button></h3>
+            <div class="fl__panel" id="flow-2-panel" role="region" aria-labelledby="flow-2"><div class="fl__in">
+              <div class="fl__main"><svg class="pr-i" width="24" height="24" aria-hidden="true"><use href="#i-pages"/></svg><div><p class="fl__title" aria-hidden="true">ご提案・お見積もり</p><p>ご希望をうかがい、ページの構成と費用をご提案します。公開後にかかる費用もお伝えします。</p></div></div>
+              <dl class="fl__dl"><div><dt>費用</dt><dd>無料</dd></div><div><dt>ご提案する内容</dt><dd>ページの構成、制作費、ドメインやサーバーの費用</dd></div><div><dt>ご依頼の判断</dt><dd>お見積もりを見てから決められます</dd></div></dl>
+            </div></div>
           </li>
-          <li class="flow-step reveal">
-            <span class="flow-step__no">3</span>
-            <h3 class="flow-step__title">ご契約</h3>
-            <p>内容と費用にご了承いただいてからのご契約です。着手金（制作費の50％）のご入金を確認し、制作を始めます。</p>
+          <li class="fl__step">
+            <h3 class="fl__h"><button class="fl__btn" type="button" id="flow-3" aria-expanded="false" aria-controls="flow-3-panel"><span class="fl__no">03</span><span class="fl__name">ご契約</span></button></h3>
+            <div class="fl__panel" id="flow-3-panel" role="region" aria-labelledby="flow-3"><div class="fl__in">
+              <div class="fl__main"><svg class="pr-i" width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><div><p class="fl__title" aria-hidden="true">ご契約</p><p>内容と費用にご了承いただいてからのご契約です。着手金（制作費の50％）のご入金を確認し、制作を始めます。</p></div></div>
+              <dl class="fl__dl"><div><dt>お支払い</dt><dd>着手金として、制作費の50％</dd></div><div><dt>事前に確認すること</dt><dd>キャンセル時の取り扱い、著作権と使用範囲</dd></div><div><dt>ご用意いただくもの</dt><dd>掲載する写真や文章などの素材</dd></div></dl>
+            </div></div>
           </li>
-          <li class="flow-step reveal">
-            <span class="flow-step__no">4</span>
-            <h3 class="flow-step__title">制作・ご確認</h3>
-            <p>デザインとページを制作します。PCとスマートフォンの画面でご確認いただき、ご希望に合わせて修正します。</p>
+          <li class="fl__step">
+            <h3 class="fl__h"><button class="fl__btn" type="button" id="flow-4" aria-expanded="false" aria-controls="flow-4-panel"><span class="fl__no">04</span><span class="fl__name">制作・ご確認</span></button></h3>
+            <div class="fl__panel" id="flow-4-panel" role="region" aria-labelledby="flow-4"><div class="fl__in">
+              <div class="fl__main"><svg class="pr-i" width="24" height="24" aria-hidden="true"><use href="#i-design"/></svg><div><p class="fl__title" aria-hidden="true">制作・ご確認</p><p>デザインとページを制作します。PCとスマートフォンの画面でご確認いただき、ご希望に合わせて修正します。</p></div></div>
+              <dl class="fl__dl"><div><dt>期間の目安</dt><dd>素材がそろってから公開まで、<span class="nowrap">2〜4週間程度</span></dd></div><div><dt>修正</dt><dd>2回まで。大幅な変更は別途お見積もり</dd></div><div><dt>追加料金</dt><dd>事前に金額をご案内し、ご了承なしに請求しません</dd></div></dl>
+            </div></div>
           </li>
-          <li class="flow-step reveal">
-            <span class="flow-step__no">5</span>
-            <h3 class="flow-step__title">公開・納品</h3>
-            <p>残金（50％）のご入金後に公開します。データ一式と管理権限をお渡しし、使い方をご説明します。</p>
+          <li class="fl__step">
+            <h3 class="fl__h"><button class="fl__btn" type="button" id="flow-5" aria-expanded="false" aria-controls="flow-5-panel"><span class="fl__no">05</span><span class="fl__name">公開・納品</span></button></h3>
+            <div class="fl__panel" id="flow-5-panel" role="region" aria-labelledby="flow-5"><div class="fl__in">
+              <div class="fl__main"><svg class="pr-i" width="24" height="24" aria-hidden="true"><use href="#i-open"/></svg><div><p class="fl__title" aria-hidden="true">公開・納品</p><p>残金（50％）のご入金後に公開します。データ一式と管理権限をお渡しし、使い方をご説明します。</p></div></div>
+              <dl class="fl__dl"><div><dt>お支払い</dt><dd>完成の確認後、残金として制作費の50％</dd></div><div><dt>お渡しするもの</dt><dd>ソースコード一式、画像・素材、管理権限</dd></div><div><dt>公開後</dt><dd>月額の保守契約はなし。更新はそのつどお見積もり</dd></div></dl>
+            </div></div>
           </li>
         </ol>
       </div>
@@ -967,7 +1085,7 @@
 
   <noscript><p class="noscript">作品の詳細表示・お問い合わせフォームを使うには JavaScript を有効にしてください。料金・制作サンプルの一覧・連絡先は、このままご覧いただけます。</p></noscript>
 
-  <script src="assets/js/data.js?v=20261224-7" defer onerror="document.documentElement.classList.remove('js')"></script>
-  <script src="assets/js/main.js?v=20261224-7" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/data.js?v=20261224-8" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/main.js?v=20261224-8" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
