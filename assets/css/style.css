@@ -547,7 +547,7 @@ h1, h2, h3, h4 { word-break: auto-phrase; }
 .header__inner { width: min(1240px, 100%); padding-inline: var(--gutter); }
 :root { --gutter: clamp(20px, 4vw, 56px); --out: cubic-bezier(0.16, 1, 0.3, 1); }
 .section { padding-block: clamp(56px, 5.6vw, 80px); }
-h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .trade, .faq summary, .flow-step p, .cta-band__text, .works__notice, .offer__assure, .offer__lead, .offer__specs dd, .qa__a, .about__text, .contact__lead, .hero__eyebrow, .pick span, .fold > summary, .work__summary { word-break: auto-phrase; }
+h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .tc, .faq summary, .fl, .cta-band__text, .works__notice, .offer__assure, .offer__lead, .offer__specs dd, .qa__a, .about__text, .contact__lead, .hero__eyebrow, .pick span, .fold > summary, .work__summary { word-break: auto-phrase; }
 
 /* 作品ごとの色（作品の画面から取った、下地の色） */
 [data-work="harunoki"], [data-id="harunoki"] { --tone: #d9b98a; }
@@ -1147,65 +1147,129 @@ html:not(.js) [data-ex-zoom] { display: none; }
   .pr-fold summary:hover h3 { color: var(--accent-text); }
 }
 
-/* ---- 5. 業種別：升目。スマートフォンでは横に送る ---- */
+/* ---- 5. 業種別：写真のカード。押すと、その行のすぐ下に詳しい内容が開く ----
+   li を display: contents にし、dense で詰めるので、列の数が変わっても「押したカードの行の下」に開く */
 .industries { background: var(--bg-2); overflow: clip; }
-.trades { display: grid; border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong); }
-.trade { display: flex; flex-direction: column; padding: clamp(18px, 1.5vw, 22px); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
-.trade__name { margin-bottom: 12px; font-size: 19px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; }
-.trade__dl { display: grid; gap: 10px; margin-top: auto; font-size: 14.5px; line-height: 1.75; }
-.trade__dl dt { font-size: 12.5px; color: var(--muted); }
-.trade__dl div:first-child dd { color: var(--ink-2); }
-.trade__dl div:last-child dd { font-weight: 700; }
-.trade__work { display: block; margin-top: 20px; font-size: 14px; font-weight: 700; color: var(--accent-text); text-underline-offset: 4px; }
-.trade__work img { width: 100%; aspect-ratio: 2.1; object-fit: cover; object-position: 50% 0; border-radius: 4px; transition: transform 0.9s var(--out); }
-.trade__work > span { display: flex; align-items: center; min-height: 44px; }
-.trade__work:hover img { transform: translateY(-6px); }
-.js .trade.reveal { opacity: 1; transform: none; }
-.js .trade.reveal > * { opacity: 0; transition: opacity 0.9s ease calc(var(--i, 0) * 70ms); }
-.js .trade.reveal.is-in > * { opacity: 1; }
-/* 作品例のある業種は2列分の幅で、画面を右に置く */
-@media (min-width: 760px) {
-  .trades { grid-template-columns: 1fr 1fr; }
-  .trade--wide { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(28px, 3vw, 52px); }
-  .trade--wide .trade__work { grid-column: 2; grid-row: 1 / 3; margin: 0; }
-  .trade--wide .trade__work img { aspect-ratio: 1.6; }
-  .trade--wide:last-child .trade__dl { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 3vw, 52px); }
-}
-@media (min-width: 1080px) { .trades { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 759px) {
-  .trades { display: flex; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); border: 0; scrollbar-width: none; }
-  .trades::-webkit-scrollbar { display: none; }
-  .trade { flex: 0 0 80%; scroll-snap-align: start; border-top: 1px solid var(--line-strong); }
-  .trade:first-child { border-left: 1px solid var(--line-strong); }
+.tcs { --gap: clamp(10px, 1.5vw, 20px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; column-gap: var(--gap); margin-bottom: calc(-1 * var(--gap)); }
+.tc { display: contents; }
+.tc__h { margin-bottom: var(--gap); }
+.tc__btn { position: relative; isolation: isolate; display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: var(--r); background: #22324f; color: #fff; text-align: left; cursor: pointer; }
+.tc__btn > img, .tc__btn::before { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.tc__btn > img { z-index: -2; object-fit: cover; clip-path: inset(0 round var(--r)); transition: scale 0.7s var(--out), clip-path 0.7s var(--out); }
+/* 文字を読めるようにする紺の重ね。選ぶ・指すと濃くなる */
+.tc__btn::before { content: ""; z-index: -1; background: linear-gradient(to top, rgba(24, 37, 62, 0.95) 0%, rgba(24, 37, 62, 0.86) 34%, rgba(24, 37, 62, 0) 74%); }
+.tc__btn::after { content: ""; position: absolute; left: 50%; bottom: calc(-1 * var(--gap) - 1px); width: 26px; height: 13px; margin-left: -13px; background: var(--surface); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 0; }
+.tc__text { position: absolute; inset: auto 0 0; display: grid; gap: 5px; padding: 14px; transition: translate 0.45s var(--out); }
+.tc__name { font-size: clamp(15.5px, 1.6vw, 21px); font-weight: 900; line-height: 1.35; letter-spacing: -0.02em; }
+.tc__s { font-size: clamp(12.5px, 1.05vw, 14.5px); font-weight: 500; line-height: 1.55; letter-spacing: 0; color: #e3ebf5; }
+.tc__icon { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(#22324f, #22324f) center / 13px 2px no-repeat, linear-gradient(#22324f, #22324f) center / 2px 13px no-repeat, #fff; transition: rotate 0.45s var(--out), background-color 0.3s ease; }
+.tc__btn[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--bg-2), 0 0 0 6px var(--blue); }
+.tc__btn[aria-expanded="true"] .tc__icon { rotate: 135deg; background-color: #d6ecfb; }
+.js .tc__btn[aria-expanded="true"]::after { opacity: 1; }
+@media (max-width: 759px) { .tc:last-child .tc__h { grid-column: 1 / -1; } .tc:last-child .tc__btn { aspect-ratio: 2; } }
+@media (min-width: 760px) { .tcs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tc__btn { aspect-ratio: 4 / 3; } .tc__text { padding: clamp(16px, 1.7vw, 24px); } .tc__icon { top: 14px; right: 14px; width: 38px; height: 38px; } }
+@media (hover: hover) {
+  .tc__btn:hover > img { scale: 1.06; clip-path: inset(2.83% round var(--r)); }
+  .tc__btn:hover .tc__text { translate: 0 -5px; }
+  .tc__btn:hover .tc__icon { background-color: #d6ecfb; }
 }
 
-/* ---- 6. 制作の流れ：階段状に進む ---- */
+.tp { grid-column: 1 / -1; margin-bottom: var(--gap); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.js .tp:not(.is-open) { display: none; }
+.tp.is-moving { overflow: hidden; }
+.tp__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px clamp(32px, 4.4vw, 68px); padding: clamp(24px, 3.4vw, 48px) clamp(18px, 3.4vw, 48px) clamp(20px, 2.4vw, 32px); }
+.tp h4 { margin-bottom: 12px; font-size: clamp(16.5px, 1.4vw, 19px); font-weight: 900; line-height: 1.45; }
+.tp__text h4:not(:first-child) { margin-top: 28px; }
+.tp__pain, .tp__sol { display: grid; gap: 9px; font-size: 15px; line-height: 1.7; }
+.tp__pain { color: var(--ink-2); }
+.tp :is(.tp__pain, .tp__sol) li { position: relative; padding-left: 24px; }
+.tp__pain li::before { content: ""; position: absolute; left: 5px; top: 0.62em; width: 7px; height: 7px; border: 1.5px solid var(--muted); border-radius: 50%; }
+.tp__sol li::before { content: ""; position: absolute; left: 3px; top: 0.45em; width: 12px; height: 6px; border-left: 2.5px solid var(--blue); border-bottom: 2.5px solid var(--blue); rotate: -45deg; }
+.tp__make { margin-bottom: 14px; padding: 14px 18px; border-radius: var(--r-sm); background: var(--sky); font-size: 15.5px; font-weight: 700; line-height: 1.7; }
+/* できあがる画面の見本。本物のサイトと同じ明るい配色で固定 */
+.mk { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; color: #1d2333; letter-spacing: 0; }
+.mk__bar { display: flex; gap: 5px; padding: 8px 11px; background: #eceff3; }
+.mk__bar i { width: 7px; height: 7px; border-radius: 50%; background: #b9c1cd; }
+.mk__nav { display: flex; align-items: center; gap: 14px; padding: 10px 14px; font-size: 11px; line-height: 1.4; white-space: nowrap; }
+.mk__nav b { margin-right: auto; font-size: 13px; font-weight: 900; }
+.mk__hero { position: relative; }
+.mk__hero img { display: block; width: 100%; height: auto; aspect-ratio: 2.1; object-fit: cover; }
+.mk__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(16, 22, 34, 0.72), rgba(16, 22, 34, 0.1) 80%); }
+.mk__hero p { position: absolute; z-index: 1; left: 18px; bottom: 16px; font-size: clamp(17px, 1.7vw, 23px); font-weight: 700; line-height: 1.4; color: #fff; }
+.mk__info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mk__info div { padding: 10px 6px; text-align: center; line-height: 1.45; }
+.mk__info div + div { border-left: 1px solid #e3e6ec; }
+.mk__info dt { font-size: 11px; color: #5c6675; }
+.mk__info dd { font-size: 13px; font-weight: 700; }
+.tp__pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 18px; line-height: 1.55; }
+.tp__pages li { padding-top: 9px; border-top: 1px solid var(--line-strong); }
+.tp__pages b { display: block; font-size: 14.5px; }
+.tp__pages span { display: block; font-size: 13px; color: var(--ink-2); }
+.tp__cap { margin-top: 14px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.tp__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tp__note { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.tp__link { display: inline-block; padding: 6px 0; font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--accent-text); text-underline-offset: 4px; }
+.tp__link small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.tp__close { min-height: 44px; margin-left: auto; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: var(--ink); font: 700 14px/1 var(--ff-body); cursor: pointer; }
+html:not(.js) :is(.tp__close, .tc__icon) { display: none; }
+@media (hover: hover) { .tp__close:hover { background: var(--sky-2); } }
+@media (min-width: 900px) { .tp__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } .tp__foot { grid-column: 1 / -1; } }
+@media (max-width: 599px) { .mk__nav span { display: none; } .mk__nav::after { content: ""; width: 18px; height: 11px; border-block: 2px solid #1d2333; } }
+
+/* ---- 6. 制作の流れ：横に並んだ5つの段階。押した段階まで線が伸び、下の説明が入れ替わる ---- */
 .flow { background: var(--bg); }
-.flow-list { position: relative; display: grid; }
-.flow-step { position: relative; }
-.flow-step__no { display: block; font: 500 clamp(38px, 3vw, 44px)/0.95 var(--ff-en); letter-spacing: -0.05em; color: var(--sky-mid); }
-.flow-step__title { margin: 10px 0 6px; font-size: 17px; font-weight: 900; line-height: 1.35; }
-.flow-step p { font-size: 14.5px; line-height: 1.85; color: var(--ink-2); }
-.flow-step::before { content: ""; position: absolute; background: var(--ink); }
-@media (min-width: 1000px) {
-  .flow-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .flow-step { padding: 20px 24px 0 0; margin-top: calc(var(--s) * 16px); }
-  .flow-step:nth-child(1) { --s: 0; } .flow-step:nth-child(2) { --s: 1; } .flow-step:nth-child(3) { --s: 2; } .flow-step:nth-child(4) { --s: 3; } .flow-step:nth-child(5) { --s: 4; }
-  .flow-step::before { inset: 0 0 auto; height: 2px; transform-origin: left; }
-  .js .flow-step.reveal::before { transform: scaleX(0); transition: transform 0.8s var(--out) calc(var(--s) * 0.13s); }
+.fl { position: relative; }
+.fl__btn { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.fl__no { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--bg); color: var(--muted); font: 600 19px/1 var(--ff-en); letter-spacing: 0; transition: background-color 0.35s ease 0.12s, border-color 0.35s ease 0.12s, color 0.35s ease 0.12s, box-shadow 0.35s ease 0.12s; }
+.fl__name { font-size: 15.5px; font-weight: 700; line-height: 1.45; color: var(--ink-2); transition: color 0.3s ease; }
+.is-done > .fl__h .fl__no { border-color: var(--blue); color: var(--blue); }
+.is-on > .fl__h .fl__no { border-color: var(--blue); background: var(--blue); color: var(--bg); box-shadow: 0 0 0 7px var(--sky); }
+.is-on > .fl__h .fl__name { color: var(--ink); font-weight: 900; }
+@media (hover: hover) { .fl__btn:hover .fl__no { border-color: var(--blue); } .fl__btn:hover .fl__name { color: var(--ink); } }
+.fl__in { display: grid; gap: 22px clamp(32px, 4.4vw, 68px); }
+.fl__main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; font-size: 15.5px; line-height: 1.9; }
+.fl__main .pr-i { box-sizing: content-box; width: 28px; height: 28px; padding: 13px; border-radius: 16px; background: var(--sky); color: var(--blue); }
+.fl__title { margin-bottom: 6px; font-size: clamp(20px, 1.8vw, 25px); font-weight: 900; line-height: 1.4; letter-spacing: -0.02em; }
+.fl__dl > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 2px 18px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.7; }
+.fl__dl > div:first-child { padding-top: 0; }
+.fl__dl > div:last-child { padding-bottom: 0; border: 0; }
+.fl__dl dt { color: var(--muted); }
+.fl__dl dd { font-weight: 700; }
+@media (min-width: 760px) {
+  .fl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .js .fl__step { display: contents; }
+  html:not(.js) .fl { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .js .fl::before, .js .fl::after { content: ""; position: absolute; left: 0; top: 32px; width: 100%; height: 3px; border-radius: 3px; background: var(--line-strong); }
+  .js .fl::after { background: var(--blue); transform-origin: left; transform: scaleX(calc(var(--n) * 0.2 - 0.1)); transition: transform 0.75s var(--out); }
+  .js .fl[data-end]::after { transform: none; }
+  .js .fl.reveal:not(.is-in)::after { transform: scaleX(0); }
+  .fl__h { position: relative; z-index: 1; }
+  .fl__btn { display: grid; justify-items: center; align-content: start; gap: 14px; width: 100%; padding: 6px 4px 4px; text-align: center; }
+  .js .fl__panel { grid-column: 1 / -1; grid-row: 2; margin-top: 30px; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+  .js .is-on > .fl__panel { z-index: 1; opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease 0.18s, transform 0.55s var(--out) 0.18s, visibility 0s; }
+  .fl__in { position: relative; height: 100%; padding: clamp(26px, 3.2vw, 44px); border-radius: var(--r-lg); background: var(--sky-2); }
+  .js .fl__in::before { content: ""; position: absolute; left: calc(var(--n) * 20% - 10%); top: -13px; width: 28px; height: 14px; margin-left: -14px; background: inherit; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 }
-@media (max-width: 999px) {
-  .flow-step { display: grid; grid-template-columns: 64px 1fr; padding: 0 0 30px 20px; }
-  .flow-step__no { grid-row: 1 / 3; }
-  .flow-step__title { margin-top: 4px; }
-  .flow-step::before { left: 0; top: 0; bottom: 0; width: 2px; transform-origin: top; }
-  .js .flow-step.reveal::before { transform: scaleY(0); transition: transform 0.9s var(--out); }
-  .flow-step { --s: 0; }
+@media (min-width: 900px) { .fl__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; } }
+/* スマートフォンは縦に並べ、押した段階のすぐ下に説明を開く */
+@media (max-width: 759px) {
+  .fl__step { position: relative; }
+  .fl__step:not(:last-child)::before, .fl__step:not(:last-child)::after { content: ""; position: absolute; left: 24px; top: 26px; bottom: -26px; width: 3px; background: var(--line-strong); }
+  .fl__step:not(:last-child)::after { background: var(--blue); transform-origin: top; transform: scaleY(0); transition: transform 0.5s var(--out); }
+  .fl__step.is-past::after { transform: none; }
+  .fl__h { position: relative; z-index: 1; }
+  .fl__btn { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 72px; text-align: left; }
+  .fl__no { flex: none; width: 51px; height: 51px; font-size: 17.5px; }
+  .fl__name { font-size: 17px; }
+  .fl__panel { display: grid; grid-template-rows: 1fr; padding-left: 69px; }
+  .fl__in { min-height: 0; overflow: hidden; gap: 14px; }
+  .fl__main { grid-template-columns: minmax(0, 1fr); font-size: 15px; }
+  .fl__main .pr-i, .fl__title { display: none; }
+  .fl__dl > div, .fl__dl > div:first-child { grid-template-columns: minmax(0, 1fr); padding: 10px 0; border: 0; border-top: 1px solid var(--line-strong); }
+  .fl__dl > div:last-child { padding-bottom: 26px; }
+  .js .fl__panel { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.45s var(--out), visibility 0s 0.45s; }
+  .js .is-on > .fl__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.45s var(--out), visibility 0s; }
 }
-.js .flow-step.reveal { opacity: 1; transform: none; }
-.js .flow-step.reveal > * { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease calc(var(--s) * 0.13s + 0.15s), transform 0.8s var(--out) calc(var(--s) * 0.13s + 0.15s); }
-.js .flow-step.reveal.is-in::before { transform: none; }
-.js .flow-step.reveal.is-in > * { opacity: 1; transform: none; }
 
 /* ---- 7. よくある質問 ---- */
 .faq { background: var(--bg); padding-top: 0; }
@@ -1274,10 +1338,10 @@ html:not(.js) [data-ex-zoom] { display: none; }
 /* ---- 動きを減らす設定・印刷：はじめから全部見せる ---- */
 @media (prefers-reduced-motion: reduce) {
   .js .sec-head .sec-head__title, .js .about__statement .about__catch { clip-path: none; transform: none; }
-  .js :is(.work__industry, .work__body, .sec-head__lead, .about__person, .fix.reveal > *, .trade.reveal > *, .flow-step.reveal > *) { opacity: 1; transform: none; }
-  .js :is(.fix.reveal, .flow-step.reveal)::before { transform: none; }
+  .js :is(.work__industry, .work__body, .sec-head__lead, .about__person, .fix.reveal > *) { opacity: 1; transform: none; }
+  .js .fix.reveal::before { transform: none; }
 }
 @media print {
   .js .sec-head .sec-head__title, .js .about__statement .about__catch { clip-path: none; transform: none; }
-  .js :is(.work__industry, .work__body, .sec-head__lead, .about__person, .fix.reveal > *, .trade.reveal > *, .flow-step.reveal > *) { opacity: 1 !important; transform: none !important; }
+  .js :is(.work__industry, .work__body, .sec-head__lead, .about__person, .fix.reveal > *) { opacity: 1 !important; transform: none !important; }
 }
