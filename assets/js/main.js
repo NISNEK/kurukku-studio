@@ -443,7 +443,7 @@
     count.parentNode.classList.toggle('is-over', msg.value.length > 1000);
   });
 
-  var LABELS = { topic: '相談したいこと', way: '今お使いのもの', name: 'お名前', company: '会社名・店舗名', email: 'メール', monitor: '初回限定・実績制作プラン', message: 'くわしい内容' };
+  var LABELS = { topic: '相談したいこと', way: '今お使いのもの', name: 'お名前', company: '会社名・店舗名', email: 'メール', monitor: '実績制作特別価格', message: 'くわしい内容' };
   function values() {
     return {
       topic: picked('topic'),
@@ -457,7 +457,7 @@
   }
   function mailBody(v) {
     return 'お名前：' + v.name + '\n' + (v.company ? '会社名・店舗名：' + v.company + '\n' : '') +
-      'メール：' + v.email + '\n' + (v.monitor ? '初回限定・実績制作プラン：' + v.monitor + '\n' : '') +
+      'メール：' + v.email + '\n' + (v.monitor ? '実績制作特別価格：' + v.monitor + '\n' : '') +
       (v.topic ? '\n相談したいこと：' + v.topic + '\n' : '') + (v.way ? '今お使いのもの：' + v.way + '\n' : '') +
       (v.message ? '\n' + v.message + '\n' : '');
   }
@@ -556,7 +556,7 @@
 
   // 金額の書き間違い防止：ページ内の料金表示がすべて同じか確認（開発者ツールに警告）
   var prices = $$('[data-plan-price]').map(function (el) { return el.getAttribute('data-plan-price') || el.textContent.trim(); });
-  // 画面の「¥49,800」と、相談文に使う data-plan-price の「49,800円」が同じ金額かも確かめる
+  // 画面の「¥98,000」と、相談文に使う data-plan-price の「98,000円」が同じ金額かも確かめる
   $$('[data-plan-price]').forEach(function (el) { if (el.textContent.replace(/\D/g, '') !== (el.getAttribute('data-plan-price') || el.textContent).replace(/\D/g, '')) console.warn('[くるっくstudio] 料金の表示と data-plan-price が違います：', el); });
   if (prices.some(function (p) { return p !== prices[0]; })) console.warn('[くるっくstudio] ページ内の料金表示が一致していません：', prices);
 
@@ -565,7 +565,7 @@
     if (!b) return;
     e.preventDefault();
     var mon = form.elements.monitor; if (mon && offerOn) mon.checked = true;
-    startConsult(offerOn ? '初回限定・実績制作プラン（' + prices[0] + '・税込）での制作を相談したいです。\n' : 'ホームページの制作を相談したいです。\n');
+    startConsult(offerOn ? '実績制作特別価格（' + prices[0] + '・税込）での制作を相談したいです。\n' : 'ホームページの制作を相談したいです。\n');
   });
 
   /* =========================================================
