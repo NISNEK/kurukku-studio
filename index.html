@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-9">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261225-1">
 
   <script type="application/ld+json">
   {
@@ -116,7 +116,7 @@
 
       <!-- 流れる制作サンプル：自動で横に流れ、作品を押すと詳細が開く。ドラッグ・スワイプでも動く（main.js）。
            JavaScript が使えない・動きを減らす設定のときは、普通の横スクロールになる -->
-      <div class="reel" id="works" role="group" aria-label="制作サンプル8作品">
+      <div class="reel" id="works" role="group" aria-label="制作サンプル9作品">
         <div class="reel__view">
           <ul class="reel__track">
             <li class="reel__item reel__item--full" data-work="harunoki">
@@ -129,6 +129,12 @@
               <a class="reel__link" href="#works/lueur" draggable="false" aria-label="Maison Lueur（美容室）の詳細を見る">
                 <span class="reel__media"><img class="reel__pc" src="assets/img/works/lueur-cover-800.webp" srcset="assets/img/works/lueur-cover-800.webp 800w, assets/img/works/lueur-cover-1600.webp 1600w" sizes="(min-width: 900px) 700px, 250px" width="1600" height="1000" alt="Maison LueurのPC画面"  decoding="async" draggable="false"><span class="reel__phone"><img src="assets/img/works/lueur-sp-240.webp" width="240" height="519" alt="" decoding="async" draggable="false"></span></span>
                 <span class="reel__cap"><b class="reel__name">Maison Lueur</b><span class="reel__kind">美容室</span></span>
+              </a>
+            </li>
+            <li class="reel__item reel__item--full" data-work="marutohitokire">
+              <a class="reel__link" href="#works/marutohitokire" draggable="false" aria-label="まるとひときれ（ケーキ店）の詳細を見る">
+                <span class="reel__media"><img class="reel__pc" src="assets/img/works/marutohitokire-cover-800.webp" srcset="assets/img/works/marutohitokire-cover-800.webp 800w, assets/img/works/marutohitokire-cover-1600.webp 1600w" sizes="(min-width: 900px) 700px, 420px" width="1600" height="1000" alt="まるとひときれのPC画面" decoding="async" draggable="false"></span>
+                <span class="reel__cap"><b class="reel__name">まるとひときれ</b><span class="reel__kind">ケーキ店</span></span>
               </a>
             </li>
             <li class="reel__item reel__item--full" data-work="royal">
@@ -170,7 +176,7 @@
           </ul>
         </div>
         <div class="container reel__bar">
-          <p class="reel__note">掲載している8作品は、すべて自主制作のサンプルです。</p>
+          <p class="reel__note">掲載している9作品は、すべて自主制作のサンプルです。</p>
         </div>
       </div>
 
@@ -198,7 +204,7 @@
           <div>
             <h2 class="sec-head__title" id="works-title">制作サンプル</h2>
           </div>
-          <p class="sec-head__lead">8作品とも、ブラウザで操作できるデモを公開しています。作品を選ぶと、制作の内容と各ページの画面をご覧いただけます。</p>
+          <p class="sec-head__lead">9作品とも、ブラウザで操作できるデモを公開しています。作品を選ぶと、制作の内容と各ページの画面をご覧いただけます。</p>
         </header>
 
         <p class="works__notice reveal"><b>掲載作品について</b>お店や施設を想定して制作した<strong>自主制作のサンプル（コンセプト作品）</strong>です。実在のお店・企業・施設からご依頼いただいたものではありません。</p>
@@ -272,6 +278,18 @@
                 <h3 class="work__title">ハルノキ<small>コーヒー店の公式サイト</small></h3>
                 <p class="work__summary">写真つきのメニューと、その日の営業時間、混み具合の目安を載せたコーヒー店のサイトです。席の予約と、コーヒー豆の購入もできます。</p>
                 <ul class="work__tags" hidden aria-label="このサイトでできること"><li class="tag">写真つきメニュー</li><li class="tag">今日の営業時間</li><li class="tag">席の予約</li><li class="tag">豆のネット販売</li></ul>
+                <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="work" data-id="marutohitokire">
+            <a class="work__link" href="#works/marutohitokire" aria-label="まるとひときれ（ケーキ店の公式サイト）の詳細を見る">
+              <div class="work__media"><img src="assets/img/works/marutohitokire-cover-800.webp" srcset="assets/img/works/marutohitokire-cover-800.webp 800w, assets/img/works/marutohitokire-cover-1600.webp 1600w" sizes="(min-width: 900px) 72vw, 100vw" width="1600" height="1000" alt="まるとひときれのトップ画面" loading="lazy" decoding="async"></div>
+              <p class="work__industry">サンプル作品｜想定業種：<span class="work__industry-name">ケーキ店・洋菓子店</span></p>
+              <div class="work__body">
+                <h3 class="work__title">まるとひときれ<small>ケーキ店の公式サイト・予約管理</small></h3>
+                <p class="work__summary">人数を選ぶと、合う大きさと価格、いちばん早い受け取り日が分かるケーキ店のサイトです。そのまま予約へ進め、お店用の管理画面もあります。</p>
+                <ul class="work__tags" hidden aria-label="このサイトでできること"><li class="tag">人数から大きさを選ぶ</li><li class="tag">ホールケーキの予約</li><li class="tag">営業カレンダー</li><li class="tag">お店用の管理画面</li></ul>
                 <span class="work__more">詳しく見る<span aria-hidden="true">→</span></span>
               </div>
             </a>
@@ -674,7 +692,7 @@
                 <ol class="tp__pages"><li><b>トップ</b><span>季節のケーキとお知らせ</span></li><li><b>ケーキ・焼き菓子</b><span>写真・値段・アレルギー</span></li><li><b>オーダーケーキ</b><span>サイズ、料金、作例</span></li><li><b>ご予約</b><span>希望日・文字・見本を送るフォーム</span></li></ol>
                 <p class="tp__cap">画面の文章や数字は、説明用の架空の例です。</p>
               </div>
-              <div class="tp__foot"><p class="tp__note">オーダー用のフォームは個別見積もりです。</p><button class="tp__close" type="button">閉じる</button></div>
+              <div class="tp__foot"><a class="tp__link" href="#works/marutohitokire"><small>制作サンプル</small>まるとひときれ（ケーキ店）<span aria-hidden="true"> →</span></a><p class="tp__note">オーダー用のフォームは個別見積もりです。</p><button class="tp__close" type="button">閉じる</button></div>
             </div></div>
           </li>
           <li class="tc">
@@ -1077,7 +1095,7 @@
 
   <noscript><p class="noscript">作品の詳細表示・お問い合わせフォームを使うには JavaScript を有効にしてください。料金・制作サンプルの一覧・連絡先は、このままご覧いただけます。</p></noscript>
 
-  <script src="assets/js/data.js?v=20261224-8" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="assets/js/data.js?v=20261225-1" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="assets/js/main.js?v=20261224-8" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
