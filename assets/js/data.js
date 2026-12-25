@@ -22,7 +22,7 @@
    * 作品詳細
    * users：想定したお客様 / problem：解決したい課題 / features：このサイトでできること / design：デザインの工夫
    * shots：[画像ファイル, 説明]（1枚目が大きな画像。縦長の画像はスマートフォン表示として扱います）
-   * demo：ローカルのデモの場所 / web：true なら公開中のデモ（webBase + id）を開く
+   * demo：ローカルのデモの場所 / web：true なら公開中のデモ（webBase + id）を開く / url：webBase 以外の場所に公開しているデモのURL
    */
   var WORKS = {
     harunoki: {
@@ -77,6 +77,24 @@
       demo: 'ケーキ店サイト/index.html', web: true,
       shots: [['marutohitokire-01.webp', 'トップ（人数から選ぶ）'], ['marutohitokire-02.webp', 'ホールケーキの大きさと価格'], ['marutohitokire-03.webp', 'カフェと焼菓子'], ['marutohitokire-04.webp', '予約：受け取り日'], ['marutohitokire-05.webp', '管理画面：予約一覧'], ['marutohitokire-06.webp', '管理画面：営業日'], ['marutohitokire-07.webp', 'スマートフォン：トップ'], ['marutohitokire-08.webp', 'スマートフォン：予約']],
       note: '店名・商品・価格は架空のものです。デモのため、実際の予約は行われません。'
+    },
+    tsuitachi: {
+      users: '贈り物やお祝い、お供えの花を、受け取りたい日に合わせて頼みたい方',
+      problem: '予算でどのくらいの花束になるか、いつ受け取れるかが分からず、注文をためらう。お店は、用途や色の希望を一つずつ聞き取っている。',
+      features: [
+        '用途・予算・種類から花束を絞り込み。大きさごとの価格、寸法、日もちも掲載',
+        'オーダーメイドの注文。用途・予算・色を選ぶだけで、おまかせの花束を頼める',
+        '受け取り日のカレンダー。定休日と、受け取り方法ごとの準備の日数に合わせて、選べる日だけを案内',
+        '注文内容と合計を、入力の間ずっと画面に表示'
+      ],
+      design: [
+        'トップの見出しを、写真の花の後ろに重ねた。花が文字の手前に咲いているように見える',
+        '色は、写真の背景の桃色と花の紅色から取り、全ページでそろえた',
+        '商品の写真にカーソルを合わせると、花の寄りの写真に切り替わる'
+      ],
+      demo: '../../web制作　claude/Tsuitachi/index.html', web: true, url: 'https://nisnek.github.io/tsuitachi-flower-shop/',
+      shots: [['tsuitachi-01.webp', 'トップ'], ['tsuitachi-02.webp', '花の一覧と絞り込み'], ['tsuitachi-03.webp', '商品の詳細'], ['tsuitachi-04.webp', '用途からの提案'], ['tsuitachi-05.webp', 'オーダーメイドの注文'], ['tsuitachi-06.webp', '注文：受け取り日'], ['tsuitachi-07.webp', 'スマートフォン：トップ'], ['tsuitachi-08.webp', 'スマートフォン：花の一覧']],
+      note: '店名・商品・価格は架空のものです。デモのため、注文は送信されません。'
     },
     royal: {
       users: '客室やプランを比べて予約したい旅行者',

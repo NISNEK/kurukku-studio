@@ -170,7 +170,7 @@
 
     // ローカル（ファイルを直接開いたとき）は同じPCの作品フォルダ、公開サイトでは公開中のデモを開く
     var isLocal = location.protocol === 'file:';
-    var demoUrl = w.demo ? esc(isLocal || !w.web ? D.SITE.demoBase + w.demo : D.SITE.webBase + c.id + '/index.html') : '';
+    var demoUrl = w.demo ? esc(isLocal || !w.web ? D.SITE.demoBase + w.demo : w.url || D.SITE.webBase + c.id + '/index.html') : '';
     var demo = w.demo ? '<a class="btn btn--navy btn--demo" href="' + demoUrl + '" target="_blank" rel="noopener">実際に操作してみる（デモ）<span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only">（新しいタブ）</span></a>' : '';
     var demoBar = w.demo ? '<a class="wd__bar-demo" href="' + demoUrl + '" target="_blank" rel="noopener">デモを開く<span aria-hidden="true">↗</span></a>' : '';
 
