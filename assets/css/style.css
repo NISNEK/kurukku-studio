@@ -546,7 +546,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .tc, .faq summary, .
 /* 作品ごとの色（作品の画面から取った、下地の色） */
 [data-work="harunoki"], [data-id="harunoki"] { --tone: #d9b98a; }
 [data-work="lueur"], [data-id="lueur"] { --tone: #e4d8c9; }
-[data-work="marutohitokire"], [data-id="marutohitokire"] { --tone: #f9df7b; }
+[data-work="marutohitokire"], [data-id="marutohitokire"] { --tone: #ecdcc6; }
 [data-work="tsuitachi"], [data-id="tsuitachi"] { --tone: #dfb5bb; }
 [data-work="royal"], [data-id="royal"] { --tone: #2b211b; }
 [data-work="kasane"], [data-id="kasane"] { --tone: #d4d0cc; }
