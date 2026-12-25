@@ -546,6 +546,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .tc, .faq summary, .
 /* 作品ごとの色（作品の画面から取った、下地の色） */
 [data-work="harunoki"], [data-id="harunoki"] { --tone: #d9b98a; }
 [data-work="lueur"], [data-id="lueur"] { --tone: #e4d8c9; }
+[data-work="marutohitokire"], [data-id="marutohitokire"] { --tone: #f9df7b; }
 [data-work="royal"], [data-id="royal"] { --tone: #2b211b; }
 [data-work="kasane"], [data-id="kasane"] { --tone: #d4d0cc; }
 [data-work="tekoba"], [data-id="tekoba"] { --tone: #efc9a4; }
@@ -617,6 +618,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .tc, .faq summary, .
 .reel__item--full .reel__phone { height: 54%; }
 .reel__item[data-work="harunoki"] { --ar: 1.6; }
 .reel__item[data-work="lueur"] { --k: 0.84; --ar: 1.12; }
+.reel__item[data-work="marutohitokire"] { --k: 0.92; --ar: 1.6; }
 .reel__item[data-work="royal"] { --ar: 1.42; }
 .reel__item[data-work="kasane"] { --k: 0.9; --ar: 1.6; }
 .reel__item[data-work="tekoba"] { --ar: 1.16; }
@@ -711,6 +713,7 @@ h1, h2, h3, h4, .hero__lead, .sec-head__lead, .fix, .insta, .tc, .faq summary, .
   .work[data-id="kasane"] .work__title { grid-row: 1 / 4; }
   .work[data-id="kasane"] .work__summary { margin-top: 0; }
   .work[data-id="kasane"] .work__more { justify-self: start; }
+  .work[data-id="marutohitokire"] { grid-column: 3 / -1; --ar: 1.6; }
   .work[data-id="lumina"] { grid-column: 1 / 7; }
   .work[data-id="tekoba"] { grid-column: 7 / -1; --ar: 1.6; margin-top: clamp(40px, 5vw, 72px); }
 }
